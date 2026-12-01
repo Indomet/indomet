@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project conventions
+
+- **No database or secrets for contact form:** `src/lib/contact.ts` submits directly to FormSubmit (`tixgo.app@gmail.com`) so the repository can stay public on GitHub with no backend keys.
+- **Bilingual copy via URL search param:** Keep English and Swedish strings in `src/lib/i18n.ts` and read/update the active language through the `?lang=sv` search parameter on `/` so links stay shareable.
