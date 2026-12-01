@@ -15,7 +15,7 @@ Bold, playful style that fits the cartoon brand: warm cream background, deep ink
    - Social media content
    - Logos & branding
    - TV menus (digital menu screens for restaurants and shops)
-4. Featured work: the Mac's Gatukök restaurant website (macsgatukok.se) with a screenshot and a "Visit site" link. There's room to add more projects later.
+4. Featured work: the Mac's Gatukök restaurant website (macsgatukok.se) with a screenshot and a "Visit site" link. Next to it is the Color Match mobile game on Google Play (play.google.com/store/apps/details?id=com.indomet.colormatch), with a "Get it on Google Play" link. There's room to add more projects later.
 5. Cartoons & socials: TikTok, YouTube and Instagram cards linking to @indomet_toons / @indomet. These show the animation work.
 6. About: a short note that Indomet is run by a software engineer, so websites are fast, solid and built properly.
 7. How it works: 3 steps (Tell me about your business → I make a proposal → We launch).
