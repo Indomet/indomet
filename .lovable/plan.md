@@ -14,6 +14,7 @@ Bold, playful style that fits the cartoon brand: warm cream background, deep ink
    - Cartoon / animation videos
    - Social media content
    - Logos & branding
+   - TV menus (digital menu screens for restaurants and shops)
 4. Featured work: the Mac's Gatukök restaurant website (macsgatukok.se) with a screenshot and a "Visit site" link. There's room to add more projects later.
 5. Cartoons & socials: TikTok, YouTube and Instagram cards linking to @indomet_toons / @indomet. These show the animation work.
 6. About: a short note that Indomet is run by a software engineer, so websites are fast, solid and built properly.
@@ -22,10 +23,10 @@ Bold, playful style that fits the cartoon brand: warm cream background, deep ink
 9. Footer: social links, copyright.
 
 ## Contact messages
-Every message is saved in Lovable Cloud so you can read it later (More → Database → contact_submissions). Email alerts can be added later once a domain is set up.
+Every message goes straight to tixgo.app@gmail.com through FormSubmit, a free form service. You don't need a database, keys or a paid plan, so it's safe to keep the code on GitHub. The first time someone submits, FormSubmit sends a one-time activation email to that inbox, and you need to click it.
 
 ## Technical details
-- Enable Lovable Cloud; table `contact_submissions` (id, name, email, business, service, message, language, created_at). RLS on, no public read; insert goes through a server function with zod validation and length limits.
+- No Lovable Cloud. The form posts via fetch to FormSubmit's AJAX endpoint for tixgo.app@gmail.com, with zod validation and length limits, a honeypot field and _subject/_template fields. It shows success and error states.
 - i18n: a simple dictionary (en/sv) with React context; the chosen language is kept in the URL search param `?lang=sv` so it can be shared. Default English.
 - Single route `/` with anchors; per-route head() with title/description.
 - Screenshot of macsgatukok.se saved as a project asset; hero/service illustrations generated.
