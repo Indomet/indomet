@@ -2,7 +2,10 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowDownRight, Code2, Film, Globe, Palette, Share2, Tv } from "lucide-react";
 import { useState } from "react";
 
-import heroImg from "@/assets/indomet-hero.png";
+import macsImg from "@/assets/macs-gatukok.png";
+import gameImg from "@/assets/chroma-rush.png";
+import menuImg from "@/assets/tv-menu-showcase.png";
+import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/ContactSection";
 import { IndometHeader } from "@/components/IndometHeader";
 import { WorkAndSocials } from "@/components/WorkAndSocials";
@@ -76,56 +79,75 @@ function Index() {
       <IndometHeader lang={lang} copy={copy.nav} onChangeLang={handleChangeLang} />
 
       <main>
-        <section className="overflow-x-clip py-12 sm:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="inline-block rounded-full border-2 border-ink bg-sun px-3.5 py-1 font-display text-xs font-bold uppercase tracking-wide text-foreground">
-                {copy.hero.eyebrow}
-              </p>
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-                {copy.hero.headline}
+        <section className="overflow-x-clip pt-12 sm:pt-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-semibold uppercase text-primary">{copy.hero.eyebrow}</p>
+              <h1 className="mt-5 text-6xl font-semibold leading-none sm:text-8xl">
+                Indomet<span className="text-primary">.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mx-auto mt-5 max-w-2xl font-display text-2xl font-medium leading-snug sm:text-3xl">
+                {copy.hero.headline}
+              </p>
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {copy.hero.pitch}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                <a
-                  href="#contact"
-                  className="ink-btn bg-primary px-6 py-3 text-base text-primary-foreground"
-                >
-                  {copy.hero.getInTouch}
-                </a>
-                <a
-                  href="#work"
-                  className="ink-btn bg-card px-6 py-3 text-base text-foreground"
-                >
-                  {copy.hero.seeWork}
-                  <ArrowDownRight className="h-4 w-4" />
-                </a>
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <Button asChild size="lg" className="h-12 shadow-none">
+                  <a href="#contact">
+                    {copy.hero.getInTouch}
+                    <ArrowDownRight />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="h-12 shadow-none">
+                  <a href="#work">{copy.hero.seeWork}</a>
+                </Button>
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="ink-card overflow-hidden bg-card p-2">
-                <img
-                  src={heroImg}
-                  alt={copy.hero.imgAlt}
-                  className="h-auto w-full rounded-[0.9rem] object-cover"
-                />
-              </div>
+            <div className="mt-12 grid grid-cols-3 gap-3 pb-10 sm:gap-5 sm:pb-14">
+              {[
+                {
+                  image: macsImg,
+                  alt: copy.work.macs.imgAlt,
+                  title: copy.work.macs.title,
+                  tag: copy.work.macs.tag,
+                },
+                {
+                  image: gameImg,
+                  alt: copy.work.chroma.imgAlt,
+                  title: copy.work.chroma.title,
+                  tag: copy.work.chroma.tag,
+                },
+                {
+                  image: menuImg,
+                  alt: copy.work.tvMenus.imgAlt,
+                  title: copy.work.tvMenus.title,
+                  tag: copy.work.tvMenus.tag,
+                },
+              ].map((project) => (
+                <a key={project.title} href="#work" className="group min-w-0">
+                  <div className="aspect-[16/8] overflow-hidden rounded-md bg-secondary">
+                    <img
+                      src={project.image}
+                      alt={project.alt}
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-3 text-xs text-muted-foreground">{project.tag}</p>
+                  <p className="mt-1 text-xs font-semibold sm:text-sm">{project.title}</p>
+                </a>
+              ))}
             </div>
           </div>
         </section>
 
         <section
           id="services"
-          className="scroll-mt-20 border-y-2 border-ink bg-surface-warm py-16 sm:py-24"
+          className="scroll-mt-20 border-y border-border bg-surface-warm py-16 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
-              <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-                {copy.services.heading}
-              </h2>
+              <h2 className="text-3xl font-semibold  sm:text-4xl">{copy.services.heading}</h2>
               <p className="mt-3 text-base text-muted-foreground sm:text-lg">
                 {copy.services.intro}
               </p>
@@ -139,14 +161,14 @@ function Index() {
                     key={item.id}
                     href="#contact"
                     onClick={() => setSelectedService(item.id)}
-                    className="ink-card ink-card-hover flex flex-col p-6"
+                    className="group flex flex-col border-b border-border py-7 pr-6 transition-colors hover:border-primary"
                   >
                     <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink ${ACCENT_BG[item.accent]}`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-md border border-border ${ACCENT_BG[item.accent]}`}
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-5 text-xl font-extrabold">{item.title}</h3>
+                    <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
@@ -166,32 +188,29 @@ function Index() {
         <section id="about" className="scroll-mt-20 py-16 sm:py-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-ink bg-sun text-foreground">
+              <span className="flex h-12 w-12 items-center justify-center rounded-md border border-border bg-sun text-foreground">
                 <Code2 className="h-6 w-6" />
               </span>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {copy.about.heading}
-              </h2>
+              <h2 className="mt-5 text-3xl font-semibold  sm:text-4xl">{copy.about.heading}</h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 {copy.about.body}
               </p>
-              <p className="mt-4 font-display text-sm font-bold text-primary">
-                {copy.about.note}
-              </p>
+              <p className="mt-4 font-display text-sm font-bold text-primary">{copy.about.note}</p>
             </div>
 
             <div className="lg:col-span-7">
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-                {copy.steps.heading}
-              </h2>
+              <h2 className="text-2xl font-semibold  sm:text-3xl">{copy.steps.heading}</h2>
               <ol className="mt-6 space-y-4">
                 {copy.steps.items.map((step) => (
-                  <li key={step.number} className="ink-card flex items-start gap-4 p-5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-primary font-display text-sm font-extrabold text-primary-foreground">
+                  <li
+                    key={step.number}
+                    className="flex items-start gap-5 border-b border-border py-5"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary font-display text-sm font-semibold text-primary-foreground">
                       {step.number}
                     </span>
                     <div>
-                      <h3 className="text-lg font-extrabold">{step.title}</h3>
+                      <h3 className="text-lg font-semibold">{step.title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                         {step.description}
                       </p>
@@ -211,10 +230,10 @@ function Index() {
         />
       </main>
 
-      <footer className="border-t-2 border-ink bg-background py-10">
+      <footer className="border-t border-border bg-background py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
-            <p className="font-display text-lg font-extrabold">Indomet</p>
+            <p className="font-display text-lg font-semibold">Indomet</p>
             <p className="mt-1 text-sm text-muted-foreground">{copy.footer.tagline}</p>
           </div>
           <div className="flex flex-wrap items-center gap-5 text-sm font-bold">

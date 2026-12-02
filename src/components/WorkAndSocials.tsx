@@ -19,7 +19,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
       handle: "@indomet_toons",
       href: "https://www.tiktok.com/@indomet_toons",
       desc: socials.tiktokDesc,
-      bg: "bg-mint/25",
+      bg: "bg-card",
       iconBg: "bg-mint",
       icon: Film,
     },
@@ -28,7 +28,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
       handle: "@indomet",
       href: "https://www.youtube.com/@indomet",
       desc: socials.youtubeDesc,
-      bg: "bg-primary/15",
+      bg: "bg-card",
       iconBg: "bg-primary text-primary-foreground",
       icon: Play,
     },
@@ -37,7 +37,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
       handle: "@indomet_toons",
       href: "https://www.instagram.com/indomet_toons",
       desc: socials.instagramDesc,
-      bg: "bg-sun/35",
+      bg: "bg-card",
       iconBg: "bg-sun",
       icon: Instagram,
     },
@@ -48,15 +48,13 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
       <section id="work" className="scroll-mt-20 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-              {work.heading}
-            </h2>
+            <h2 className="text-3xl font-semibold  sm:text-4xl">{work.heading}</h2>
             <p className="mt-3 text-base text-muted-foreground sm:text-lg">{work.intro}</p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <article className="ink-card ink-card-hover flex flex-col overflow-hidden">
-              <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-ink bg-ink">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-ink">
                 <img
                   src={macsGatukokImg}
                   alt={work.macs.imgAlt}
@@ -64,10 +62,8 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  {work.macs.tag}
-                </span>
-                <h3 className="mt-1.5 text-2xl font-extrabold">{work.macs.title}</h3>
+                <span className="text-xs font-bold uppercase  text-primary">{work.macs.tag}</span>
+                <h3 className="mt-1.5 text-2xl font-semibold">{work.macs.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {work.macs.description}
                 </p>
@@ -86,7 +82,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
             </article>
 
             <article className="ink-card ink-card-hover flex flex-col overflow-hidden">
-              <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-ink bg-ink">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-ink">
                 <img
                   src={chromaRushImg}
                   alt={work.chroma.imgAlt}
@@ -94,10 +90,8 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  {work.chroma.tag}
-                </span>
-                <h3 className="mt-1.5 text-2xl font-extrabold">{work.chroma.title}</h3>
+                <span className="text-xs font-bold uppercase  text-primary">{work.chroma.tag}</span>
+                <h3 className="mt-1.5 text-2xl font-semibold">{work.chroma.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {work.chroma.description}
                 </p>
@@ -106,7 +100,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                     href="https://play.google.com/store/apps/details?id=com.indomet.colormatch"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ink-btn bg-sun px-4 py-2 text-sm text-foreground"
+                    className="ink-btn bg-primary px-4 py-2 text-sm text-primary-foreground"
                   >
                     {work.chroma.cta}
                     <ArrowUpRight className="h-4 w-4" />
@@ -116,7 +110,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
             </article>
 
             <article className="ink-card ink-card-hover flex flex-col overflow-hidden">
-              <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-ink bg-surface-warm">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-warm">
                 <img
                   src={tvMenuImg}
                   alt={work.tvMenus.imgAlt}
@@ -124,10 +118,10 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="text-xs font-bold uppercase  text-primary">
                   {work.tvMenus.tag}
                 </span>
-                <h3 className="mt-1.5 text-2xl font-extrabold">{work.tvMenus.title}</h3>
+                <h3 className="mt-1.5 text-2xl font-semibold">{work.tvMenus.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {work.tvMenus.description}
                 </p>
@@ -135,7 +129,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                   <a
                     href="#contact"
                     onClick={() => onSelectService("tv-menu")}
-                    className="ink-btn bg-mint px-4 py-2 text-sm text-foreground"
+                    className="ink-btn bg-primary px-4 py-2 text-sm text-primary-foreground"
                   >
                     <Tv className="h-4 w-4" />
                     {work.tvMenus.cta}
@@ -149,13 +143,11 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
 
       <section
         id="cartoons"
-        className="scroll-mt-20 border-y-2 border-ink bg-surface-warm py-16 sm:py-24"
+        className="scroll-mt-20 border-y border-border bg-surface-warm py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-              {socials.heading}
-            </h2>
+            <h2 className="text-3xl font-semibold  sm:text-4xl">{socials.heading}</h2>
             <p className="mt-3 text-base text-muted-foreground sm:text-lg">{socials.intro}</p>
           </div>
 
@@ -173,17 +165,15 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink ${ch.iconBg}`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-md border border-border ${ch.iconBg}`}
                       >
                         <Icon className="h-5 w-5" />
                       </span>
                       <ArrowUpRight className="h-5 w-5 text-foreground" />
                     </div>
-                    <h3 className="mt-5 text-2xl font-extrabold">{ch.name}</h3>
+                    <h3 className="mt-5 text-2xl font-semibold">{ch.name}</h3>
                     <p className="font-display text-sm font-bold text-primary">{ch.handle}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {ch.desc}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ch.desc}</p>
                   </div>
                   <span className="mt-5 inline-flex items-center gap-1 font-display text-sm font-bold text-foreground">
                     {socials.visit} {ch.name}

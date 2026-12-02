@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project conventions
 
 - **No database or secrets for contact form:** `src/lib/contact.ts` submits directly to FormSubmit (`tixgo.app@gmail.com`) so the repository can stay public on GitHub with no backend keys.
 - **Bilingual copy via URL search param:** Keep English and Swedish strings in `src/lib/i18n.ts` and read/update the active language through the `?lang=sv` search parameter on `/` so links stay shareable.
+
+- **Presentation tokens:** Keep shared surface, border, accent, and control styling in `src/styles.css`, and use the shared Button for button controls so the visual system stays consistent.

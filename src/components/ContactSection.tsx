@@ -9,6 +9,7 @@ import {
   type ContactFieldErrors,
   type ServiceOption,
 } from "@/lib/contact";
+import { Button } from "@/components/ui/button";
 import type { Copy, Lang } from "@/lib/i18n";
 
 interface ContactSectionProps {
@@ -88,13 +89,11 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t-2 border-ink bg-surface-warm py-16 sm:py-24"
+      className="scroll-mt-20 border-t border-border bg-surface-warm py-16 sm:py-24"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-5">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-            {copy.heading}
-          </h2>
+          <h2 className="text-3xl font-semibold  sm:text-4xl">{copy.heading}</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {copy.intro}
           </p>
@@ -107,23 +106,23 @@ export function ContactSection({
           </a>
         </div>
 
-        <div className="ink-card p-6 sm:p-8 lg:col-span-7">
+        <div className="lg:col-span-7">
           {status === "success" ? (
             <div role="status" className="py-8 text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink bg-mint text-foreground">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-mint text-foreground">
                 <CheckCircle2 className="h-7 w-7" />
               </span>
-              <h3 className="mt-5 text-2xl font-extrabold">{copy.successTitle}</h3>
+              <h3 className="mt-5 text-2xl font-semibold">{copy.successTitle}</h3>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
                 {copy.successBody}
               </p>
-              <button
+              <Button
                 type="button"
                 onClick={() => setStatus("idle")}
                 className="ink-btn mt-6 bg-card px-5 py-2.5 text-sm text-foreground"
               >
                 {copy.sendAnother}
-              </button>
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -251,20 +250,20 @@ export function ContactSection({
               {submitError ? (
                 <p
                   role="alert"
-                  className="rounded-xl border-2 border-destructive bg-destructive/10 px-4 py-2.5 text-sm font-medium text-destructive"
+                  className="rounded-md border-2 border-destructive bg-destructive/10 px-4 py-2.5 text-sm font-medium text-destructive"
                 >
                   {submitError}
                 </p>
               ) : null}
 
-              <button
+              <Button
                 type="submit"
                 disabled={status === "submitting"}
                 className="ink-btn w-full bg-primary px-6 py-3 text-base text-primary-foreground disabled:opacity-60 sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 {status === "submitting" ? copy.sending : copy.submit}
-              </button>
+              </Button>
             </form>
           )}
         </div>

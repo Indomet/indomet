@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import type { Copy, Lang } from "@/lib/i18n";
 
 interface IndometHeaderProps {
@@ -20,15 +21,13 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5 focus:outline-none">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-primary font-display text-lg font-extrabold text-primary-foreground shadow-[2.5px_2.5px_0_0_var(--color-ink)]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-primary font-display text-lg font-semibold text-primary-foreground">
             in
           </span>
-          <span className="font-display text-xl font-extrabold tracking-tight text-foreground">
-            Indomet
-          </span>
+          <span className="font-display text-xl font-semibold  text-foreground">Indomet</span>
         </a>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
@@ -47,32 +46,30 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex rounded-full border-2 border-ink bg-card p-0.5 text-xs font-bold"
+            className="inline-flex rounded-md border border-border bg-card p-0.5 text-xs font-bold"
           >
-            <button
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => onChangeLang("en")}
               aria-pressed={lang === "en"}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
-                lang === "en"
-                  ? "bg-ink text-card"
-                  : "text-foreground/75 hover:text-foreground"
+              className={`rounded-md px-2.5 py-1 transition-colors ${
+                lang === "en" ? "bg-ink text-card" : "text-foreground/75 hover:text-foreground"
               }`}
             >
               EN
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
               type="button"
               onClick={() => onChangeLang("sv")}
               aria-pressed={lang === "sv"}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
-                lang === "sv"
-                  ? "bg-ink text-card"
-                  : "text-foreground/75 hover:text-foreground"
+              className={`rounded-md px-2.5 py-1 transition-colors ${
+                lang === "sv" ? "bg-ink text-card" : "text-foreground/75 hover:text-foreground"
               }`}
             >
               SV
-            </button>
+            </Button>
           </div>
 
           <a
@@ -82,22 +79,23 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
             {copy.cta}
           </a>
 
-          <button
+          <Button
+            variant="ghost"
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={copy.menuLabel}
             aria-expanded={open}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-card text-foreground md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground md:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          </Button>
         </div>
       </div>
 
       {open ? (
         <nav
           aria-label="Mobile navigation"
-          className="border-t-2 border-ink bg-background px-4 py-4 md:hidden"
+          className="border-t border-border bg-background px-4 py-4 md:hidden"
         >
           <div className="flex flex-col gap-3">
             {links.map((item) => (
