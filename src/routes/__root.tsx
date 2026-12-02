@@ -81,18 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Indomet — Websites, Cartoons & Content for Small Businesses" },
+      { title: "Indomet — Webbplatser, animationer & innehåll för småföretag" },
       {
         name: "description",
         content:
-          "Websites, cartoon videos, social media content, logos, and TV menus crafted for small businesses by a software engineer.",
+          "Webbplatser, animerade videor, sociala medier, logotyper och TV-menyer för småföretag — byggt av en mjukvaruutvecklare.",
       },
       { name: "author", content: "Indomet" },
-      { property: "og:title", content: "Indomet — Websites, Cartoons & Content for Small Businesses" },
+      {
+        property: "og:title",
+        content: "Indomet — Webbplatser, animationer & innehåll för småföretag",
+      },
       {
         property: "og:description",
         content:
-          "Websites, cartoon videos, social media content, logos, and TV menus crafted for small businesses.",
+          "Webbplatser, animerade videor, sociala medier, logotyper och TV-menyer för småföretag.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -119,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="sv">
       <head>
         <HeadContent />
       </head>

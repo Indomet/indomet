@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowDownRight, Code2, Film, Globe, Palette, Share2, Tv } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import macsImg from "@/assets/macs-gatukok.png";
 import gameImg from "@/assets/chroma-rush.png";
@@ -10,7 +10,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { IndometHeader } from "@/components/IndometHeader";
 import { WorkAndSocials } from "@/components/WorkAndSocials";
 import type { ServiceOption } from "@/lib/contact";
-import { COPY, type Lang } from "@/lib/i18n";
+import { COPY, languageSearch, resolveLanguage, type Lang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { lang?: Lang } => {
@@ -22,20 +22,20 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Indomet — Websites, Cartoons, TV Menus & Branding for Small Businesses" },
+      { title: "Indomet — Webbplatser, animationer, TV-menyer & varumärken" },
       {
         name: "description",
         content:
-          "Websites, cartoon videos, social media content, logos, and TV menus built for restaurants and small businesses by a software engineer.",
+          "Webbplatser, animerade videor, innehåll för sociala medier, logotyper och TV-menyer för restauranger och småföretag — byggt av en mjukvaruutvecklare.",
       },
       {
         property: "og:title",
-        content: "Indomet — Websites, Cartoons, TV Menus & Branding for Small Businesses",
+        content: "Indomet — Webbplatser, animationer, TV-menyer & varumärken",
       },
       {
         property: "og:description",
         content:
-          "Websites, cartoon videos, social media content, logos, and TV menus built for small businesses.",
+          "Webbplatser, animerade videor, sociala medier, logotyper och TV-menyer för småföretag.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -62,13 +62,17 @@ const ACCENT_BG = {
 function Index() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
-  const lang: Lang = search.lang === "sv" ? "sv" : "en";
+  const lang = resolveLanguage(search.lang);
   const copy = COPY[lang];
   const [selectedService, setSelectedService] = useState<ServiceOption>("website");
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   function handleChangeLang(next: Lang) {
     void navigate({
-      search: next === "en" ? {} : { lang: "sv" },
+      search: languageSearch(next),
       replace: true,
       resetScroll: false,
     });
@@ -82,7 +86,9 @@ function Index() {
         <section className="overflow-x-clip pt-12 sm:pt-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase text-primary">{copy.hero.eyebrow}</p>
+              <p className="inline-flex rounded-full border border-ink/20 bg-sun px-3.5 py-1.5 font-display text-xs font-bold uppercase text-foreground">
+                {copy.hero.eyebrow}
+              </p>
               <h1 className="mt-5 text-6xl font-semibold leading-none sm:text-8xl">
                 Indomet<span className="text-primary">.</span>
               </h1>
@@ -161,14 +167,14 @@ function Index() {
                     key={item.id}
                     href="#contact"
                     onClick={() => setSelectedService(item.id)}
-                    className="group flex flex-col border-b border-border py-7 pr-6 transition-colors hover:border-primary"
+                    className="ink-card ink-card-hover group flex flex-col p-6"
                   >
                     <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-md border border-border ${ACCENT_BG[item.accent]}`}
+                      className={`flex h-11 w-11 items-center justify-center rounded-lg border border-ink/20 ${ACCENT_BG[item.accent]}`}
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
+                    <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>

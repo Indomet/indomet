@@ -2,6 +2,16 @@ import type { ServiceOption } from "./contact";
 
 export type Lang = "en" | "sv";
 
+export const DEFAULT_LANG: Lang = "sv";
+
+export function resolveLanguage(lang?: string): Lang {
+  return lang === "en" ? "en" : DEFAULT_LANG;
+}
+
+export function languageSearch(lang: Lang): { lang?: Lang } {
+  return lang === DEFAULT_LANG ? {} : { lang };
+}
+
 export interface Copy {
   nav: {
     services: string;
