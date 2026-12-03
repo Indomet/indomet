@@ -31,6 +31,20 @@ describe("Contact form validation", () => {
     expect(result.data?.service).toBe("brochure");
   });
 
+  it("accepts technical-help inquiries from small businesses", () => {
+    const result = validateContactForm({
+      name: "Johan Ek",
+      email: "johan@butik.se",
+      business: "Eks Butik",
+      service: "technical",
+      message: "We need help connecting our shop's digital tools and devices.",
+      website_trap: "",
+    });
+
+    expect(result.errors).toBeUndefined();
+    expect(result.data?.service).toBe("technical");
+  });
+
   it("rejects empty name, invalid email, and too-short message", () => {
     const result = validateContactForm({
       name: "A",

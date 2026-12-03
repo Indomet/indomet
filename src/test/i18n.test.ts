@@ -17,6 +17,13 @@ describe("Website language", () => {
     expect(languageSearch("en")).toEqual({ lang: "en" });
   });
 
+  it("offers technical help in both languages and in the contact form", () => {
+    expect(COPY.sv.services.items.some((item) => item.id === "technical")).toBe(true);
+    expect(COPY.en.services.items.some((item) => item.id === "technical")).toBe(true);
+    expect(COPY.sv.contact.serviceOptions.technical).toBe("Teknisk hjälp för mitt företag");
+    expect(COPY.en.contact.serviceOptions.technical).toBe("Technical help for my business");
+  });
+
   it("includes brochure service and live TikTok/YouTube follower stats in both languages", () => {
     expect(COPY.sv.services.items.some((item) => item.id === "brochure")).toBe(true);
     expect(COPY.en.services.items.some((item) => item.id === "brochure")).toBe(true);

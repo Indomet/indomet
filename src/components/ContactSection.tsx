@@ -89,17 +89,19 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-border bg-surface-warm py-16 sm:py-24"
+      className="scroll-mt-20 bg-ink py-20 text-background sm:py-28"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-5">
-          <h2 className="text-3xl font-semibold  sm:text-4xl">{copy.heading}</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-5 lg:pt-8">
+          <h2 className="text-balance text-4xl font-semibold leading-tight sm:text-5xl">
+            {copy.heading}
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-background/65 sm:text-lg">
             {copy.intro}
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-6 inline-flex items-center gap-2 font-display text-base font-bold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
+            className="mt-7 inline-flex items-center gap-2 font-display text-base font-semibold text-background underline decoration-primary decoration-2 underline-offset-4 hover:text-sun"
           >
             <Mail className="h-4 w-4 text-primary" />
             {CONTACT_EMAIL}
@@ -108,7 +110,10 @@ export function ContactSection({
 
         <div className="lg:col-span-7">
           {status === "success" ? (
-            <div role="status" className="py-8 text-center">
+            <div
+              role="status"
+              className="rounded-[1.5rem] bg-card px-6 py-12 text-center text-card-foreground shadow-2xl shadow-background/5 sm:px-10"
+            >
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-mint text-foreground">
                 <CheckCircle2 className="h-7 w-7" />
               </span>
@@ -125,7 +130,11 @@ export function ContactSection({
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="space-y-5 rounded-[1.5rem] bg-card p-5 text-card-foreground shadow-2xl shadow-background/5 sm:p-8"
+            >
               {/* Honeypot field to block automated spam without captchas */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="website_trap">Leave empty</label>

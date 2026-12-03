@@ -130,16 +130,16 @@ export const COPY: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: "For restaurants, cafés & local businesses",
-      headline: "Websites, cartoons & content that make small businesses stand out.",
+      headline: "Websites, design & technical help that move your business forward.",
       pitch:
-        "From clean business websites, digital TV menus, and printed brochures to playful animations, logos, and social content — built with care by a software engineer.",
+        "From modern websites, digital TV menus, and printed brochures to animations and everyday technical challenges — one reliable partner for your business's digital and creative needs.",
       seeWork: "See my work",
       getInTouch: "Get in touch",
       imgAlt: "Indomet studio illustration showing a website, cartoon sketching, TV menu, and social channels",
     },
     services: {
       heading: "What I can build for you",
-      intro: "Everything a small business needs to look sharp online and in-store.",
+      intro: "Creative design and practical technical support, all in one place.",
       items: [
         {
           id: "website",
@@ -176,6 +176,12 @@ export const COPY: Record<Lang, Copy> = {
           title: "Brochures & print menus",
           description: "Print-ready folded brochures and takeaway menus designed for restaurants, cafés, and local shops.",
           accent: "mint",
+        },
+        {
+          id: "technical",
+          title: "Technical help for your business",
+          description: "Practical help with websites, systems, devices, digital tools, and other technical challenges — explained clearly and solved properly.",
+          accent: "sun",
         },
       ],
     },
@@ -266,6 +272,7 @@ export const COPY: Record<Lang, Copy> = {
         branding: "Logo & branding",
         "tv-menu": "TV menu screens",
         brochure: "Brochure & print menu",
+        technical: "Technical help for my business",
         other: "Something else / mix of services",
       },
       messageLabel: "Tell me about your project",
@@ -303,16 +310,16 @@ export const COPY: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: "För restauranger, caféer och lokala företag",
-      headline: "Webbplatser, animationer & innehåll som får småföretag att synas.",
+      headline: "Webbplatser, design & teknisk hjälp som får ditt företag att växa.",
       pitch:
-        "Från snabba hemsidor, digitala TV-menyer och tryckta broschyrer till tecknade videor, logotyper och sociala medier — byggt ordentligt av en mjukvaruutvecklare.",
+        "Från moderna hemsidor, digitala TV-menyer och tryckta broschyrer till animationer och vardagliga tekniska utmaningar — en pålitlig partner för företagets digitala och kreativa behov.",
       seeWork: "Se projekt",
       getInTouch: "Kontakta mig",
       imgAlt: "Illustration för Indomet med hemsida, tecknande, TV-meny och sociala kanaler",
     },
     services: {
       heading: "Det jag kan bygga åt dig",
-      intro: "Allt ett småföretag behöver för att se proffsigt ut både online och i lokalen.",
+      intro: "Kreativ design och praktisk teknisk support — allt på samma ställe.",
       items: [
         {
           id: "website",
@@ -349,6 +356,12 @@ export const COPY: Record<Lang, Copy> = {
           title: "Broschyrer & trycksaker",
           description: "Tryckfärdiga vikta broschyrer och takeaway-menyer för restauranger, caféer och lokala butiker.",
           accent: "mint",
+        },
+        {
+          id: "technical",
+          title: "Teknisk hjälp för företag",
+          description: "Praktisk hjälp med hemsidor, system, enheter, digitala verktyg och andra tekniska utmaningar — tydligt förklarat och ordentligt löst.",
+          accent: "sun",
         },
       ],
     },
@@ -439,6 +452,7 @@ export const COPY: Record<Lang, Copy> = {
         branding: "Logotyp & varumärke",
         "tv-menu": "TV-menyer",
         brochure: "Broschyr & trycksaker",
+        technical: "Teknisk hjälp för mitt företag",
         other: "Annat / flera tjänster",
       },
       messageLabel: "Berätta om ditt projekt",

@@ -1,10 +1,20 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowDownRight, BookOpen, Code2, Film, Globe, Palette, Share2, Tv } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Code2,
+  Film,
+  Globe,
+  Palette,
+  Share2,
+  Tv,
+  Wrench,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 
 import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
-import macsImg from "@/assets/macs-gatukok.png";
-import tvMenuAsset from "@/assets/macs-tv-menu.jpg.asset.json";
+import macsWebsiteAsset from "@/assets/macs-website-hd.png.asset.json";
+import tvMenuAsset from "@/assets/macs-tv-menu-hd.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/ContactSection";
 import { IndometHeader } from "@/components/IndometHeader";
@@ -22,20 +32,20 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Indomet — Webbplatser, TV-menyer, broschyrer & animationer" },
+      { title: "Indomet — Webbplatser, design & teknisk hjälp för småföretag" },
       {
         name: "description",
         content:
-          "Webbplatser, digitala TV-menyer, tryckta broschyrer, animerade videor och logotyper för restauranger och småföretag — byggt av en mjukvaruutvecklare.",
+          "Webbplatser, teknisk hjälp, digitala TV-menyer, broschyrer, animationer och logotyper för restauranger och småföretag — byggt av en mjukvaruutvecklare.",
       },
       {
         property: "og:title",
-        content: "Indomet — Webbplatser, TV-menyer, broschyrer & animationer",
+        content: "Indomet — Webbplatser, design & teknisk hjälp för småföretag",
       },
       {
         property: "og:description",
         content:
-          "Webbplatser, TV-menyer, broschyrer, animerade videor och logotyper för småföretag.",
+          "Webbplatser, teknisk hjälp, TV-menyer, broschyrer, animationer och logotyper för småföretag.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -51,6 +61,7 @@ const SERVICE_ICONS: Record<ServiceOption, typeof Globe> = {
   branding: Palette,
   "tv-menu": Tv,
   brochure: BookOpen,
+  technical: Wrench,
   other: Globe,
 };
 
@@ -84,101 +95,151 @@ function Index() {
       <IndometHeader lang={lang} copy={copy.nav} onChangeLang={handleChangeLang} />
 
       <main>
-        <section className="overflow-x-clip pt-12 sm:pt-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="inline-flex rounded-full border border-ink/20 bg-sun px-3.5 py-1.5 font-display text-xs font-bold uppercase text-foreground">
-                {copy.hero.eyebrow}
-              </p>
-              <h1 className="mt-5 text-6xl font-semibold leading-none sm:text-8xl">
-                Indomet<span className="text-primary">.</span>
-              </h1>
-              <p className="mx-auto mt-5 max-w-2xl font-display text-2xl font-medium leading-snug sm:text-3xl">
-                {copy.hero.headline}
-              </p>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {copy.hero.pitch}
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <Button asChild size="lg" className="h-12 shadow-none">
-                  <a href="#contact">
-                    {copy.hero.getInTouch}
-                    <ArrowDownRight />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="h-12 shadow-none">
-                  <a href="#work">{copy.hero.seeWork}</a>
-                </Button>
+        <section className="relative overflow-hidden pb-20 pt-14 sm:pb-24 sm:pt-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-sun/30 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+              <div>
+                <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-card px-4 py-2 text-xs font-semibold uppercase text-foreground shadow-sm">
+                  <span className="h-2 w-2 rounded-full bg-primary" />
+                  {copy.hero.eyebrow}
+                </p>
+                <h1 className="mt-6 max-w-2xl text-balance text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-7xl">
+                  {copy.hero.headline}
+                </h1>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  {copy.hero.pitch}
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button asChild size="lg" className="h-12 rounded-full px-6 shadow-none">
+                    <a href="#contact">
+                      {copy.hero.getInTouch}
+                      <ArrowRight />
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="h-12 rounded-full border-ink/15 bg-card px-6 shadow-none"
+                  >
+                    <a href="#work">{copy.hero.seeWork}</a>
+                  </Button>
+                </div>
+                <p className="mt-7 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                  <Code2 className="h-4 w-4 text-primary" />
+                  {copy.about.note}
+                </p>
               </div>
-            </div>
-            <div className="mt-12 grid grid-cols-3 gap-3 pb-10 sm:gap-5 sm:pb-14">
-              {[
-                {
-                  image: macsImg,
-                  alt: copy.work.macs.imgAlt,
-                  title: copy.work.macs.title,
-                  tag: copy.work.macs.tag,
-                },
-                {
-                  image: tvMenuAsset.url,
-                  alt: copy.work.tvMenus.imgAlt,
-                  title: copy.work.tvMenus.title,
-                  tag: copy.work.tvMenus.tag,
-                },
-                {
-                  image: brochureAsset.url,
-                  alt: copy.work.brochure.imgAlt,
-                  title: copy.work.brochure.title,
-                  tag: copy.work.brochure.tag,
-                },
-              ].map((project) => (
-                <a key={project.title} href="#work" className="group min-w-0">
-                  <div className="aspect-[16/8] overflow-hidden rounded-md bg-secondary">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                    />
+
+              <div>
+                <div className="overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink p-2 shadow-2xl shadow-ink/20">
+                  <div className="flex h-9 items-center gap-1.5 px-3">
+                    <span className="h-2 w-2 rounded-full bg-primary" />
+                    <span className="h-2 w-2 rounded-full bg-sun" />
+                    <span className="h-2 w-2 rounded-full bg-mint" />
+                    <span className="ml-3 text-xs font-medium text-background/60">
+                      {copy.work.macs.title}
+                    </span>
                   </div>
-                  <p className="mt-3 text-xs text-muted-foreground">{project.tag}</p>
-                  <p className="mt-1 text-xs font-semibold sm:text-sm">{project.title}</p>
-                </a>
-              ))}
+                  <img
+                    src={macsWebsiteAsset.url}
+                    alt={copy.work.macs.imgAlt}
+                    width={2880}
+                    height={1800}
+                    fetchPriority="high"
+                    className="aspect-[16/10] w-full rounded-[1.25rem] object-cover object-top"
+                  />
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+                  {[
+                    {
+                      image: tvMenuAsset.url,
+                      alt: copy.work.tvMenus.imgAlt,
+                      title: copy.work.tvMenus.tag,
+                      width: 3840,
+                      height: 2160,
+                    },
+                    {
+                      image: brochureAsset.url,
+                      alt: copy.work.brochure.imgAlt,
+                      title: copy.work.brochure.tag,
+                      width: 3134,
+                      height: 2234,
+                    },
+                  ].map((project) => (
+                    <div
+                      key={project.title}
+                      className="overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-lg shadow-ink/5"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.alt}
+                        width={project.width}
+                        height={project.height}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                      <p className="px-3 py-3 text-xs font-semibold sm:px-4 sm:text-sm">
+                        {project.title}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section
-          id="services"
-          className="scroll-mt-20 border-y border-border bg-surface-warm py-16 sm:py-24"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-semibold  sm:text-4xl">{copy.services.heading}</h2>
-              <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+        <section id="services" className="scroll-mt-20 border-y border-border bg-card py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
+              <h2 className="max-w-xl text-balance text-4xl font-semibold leading-tight sm:text-5xl">
+                {copy.services.heading}
+              </h2>
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:justify-self-end">
                 {copy.services.intro}
               </p>
             </div>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {copy.services.items.map((item) => {
                 const Icon = SERVICE_ICONS[item.id];
+                const isTechnical = item.id === "technical";
                 return (
                   <a
                     key={item.id}
                     href="#contact"
                     onClick={() => setSelectedService(item.id)}
-                    className="ink-card ink-card-hover group flex flex-col p-6"
+                    className={`group rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 ${
+                      isTechnical
+                        ? "border-ink bg-ink text-background sm:col-span-2 lg:col-span-3 lg:flex lg:items-center lg:gap-8 lg:px-8"
+                        : "border-ink/10 bg-background text-foreground shadow-sm hover:border-primary/30 hover:shadow-xl hover:shadow-ink/5"
+                    }`}
                   >
                     <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-lg border border-ink/20 ${ACCENT_BG[item.accent]}`}
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${ACCENT_BG[item.accent]}`}
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
+                    <div className="mt-5 lg:mt-0 lg:flex-1">
+                      <h3 className="text-xl font-semibold">{item.title}</h3>
+                      <p
+                        className={`mt-2 max-w-3xl text-sm leading-relaxed ${
+                          isTechnical ? "text-background/70" : "text-muted-foreground"
+                        }`}
+                      >
+                        {item.description}
+                      </p>
+                    </div>
+                    {isTechnical ? (
+                      <span className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-background/10 lg:mt-0">
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    ) : null}
                   </a>
                 );
               })}
@@ -188,33 +249,37 @@ function Index() {
 
         <WorkAndSocials work={copy.work} socials={copy.socials} />
 
-        <section id="about" className="scroll-mt-20 py-16 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <section id="about" className="scroll-mt-20 py-20 sm:py-28">
+          <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-md border border-border bg-sun text-foreground">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun text-foreground">
                 <Code2 className="h-6 w-6" />
               </span>
-              <h2 className="mt-5 text-3xl font-semibold  sm:text-4xl">{copy.about.heading}</h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              <h2 className="mt-6 text-balance text-4xl font-semibold leading-tight sm:text-5xl">
+                {copy.about.heading}
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {copy.about.body}
               </p>
-              <p className="mt-4 font-display text-sm font-bold text-primary">{copy.about.note}</p>
+              <p className="mt-6 inline-flex rounded-full bg-mint/35 px-4 py-2 text-sm font-semibold text-foreground">
+                {copy.about.note}
+              </p>
             </div>
 
             <div className="lg:col-span-7">
-              <h2 className="text-2xl font-semibold  sm:text-3xl">{copy.steps.heading}</h2>
-              <ol className="mt-6 space-y-4">
+              <h2 className="text-2xl font-semibold sm:text-3xl">{copy.steps.heading}</h2>
+              <ol className="mt-8 border-t border-border">
                 {copy.steps.items.map((step) => (
                   <li
                     key={step.number}
-                    className="flex items-start gap-5 border-b border-border py-5"
+                    className="grid gap-3 border-b border-border py-6 sm:grid-cols-[3rem_1fr] sm:gap-5"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary font-display text-sm font-semibold text-primary-foreground">
+                    <span className="font-display text-sm font-semibold text-primary">
                       {step.number}
                     </span>
                     <div>
                       <h3 className="text-lg font-semibold">{step.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {step.description}
                       </p>
                     </div>
@@ -233,18 +298,18 @@ function Index() {
         />
       </main>
 
-      <footer className="border-t border-border bg-background py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+      <footer className="bg-ink py-10 text-background">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
             <p className="font-display text-lg font-semibold">Indomet</p>
-            <p className="mt-1 text-sm text-muted-foreground">{copy.footer.tagline}</p>
+            <p className="mt-1 text-sm text-background/60">{copy.footer.tagline}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 text-sm font-bold">
+          <div className="flex flex-wrap items-center gap-5 text-sm font-semibold">
             <a
               href="https://www.tiktok.com/@indomet_toons"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary"
+              className="transition-colors hover:text-sun"
             >
               TikTok
             </a>
@@ -252,7 +317,7 @@ function Index() {
               href="https://www.youtube.com/@indomet"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary"
+              className="transition-colors hover:text-sun"
             >
               YouTube
             </a>
@@ -260,13 +325,13 @@ function Index() {
               href="https://play.google.com/store/apps/details?id=com.indomet.colormatch"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary"
+              className="transition-colors hover:text-sun"
             >
               Google Play
             </a>
           </div>
         </div>
-        <div className="mx-auto mt-6 max-w-6xl px-4 text-xs text-muted-foreground sm:px-6">
+        <div className="mx-auto mt-8 max-w-7xl border-t border-background/10 px-4 pt-6 text-xs text-background/50 sm:px-6">
           © {new Date().getFullYear()} {copy.footer.rights}
         </div>
       </footer>

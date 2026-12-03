@@ -81,21 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Indomet — Webbplatser, animationer & innehåll för småföretag" },
+      { title: "Indomet — Webbplatser, design & teknisk hjälp för småföretag" },
       {
         name: "description",
         content:
-          "Webbplatser, animerade videor, sociala medier, logotyper och TV-menyer för småföretag — byggt av en mjukvaruutvecklare.",
+          "Webbplatser, teknisk hjälp, animerade videor, sociala medier, logotyper och TV-menyer för småföretag — byggt av en mjukvaruutvecklare.",
       },
       { name: "author", content: "Indomet" },
       {
         property: "og:title",
-        content: "Indomet — Webbplatser, animationer & innehåll för småföretag",
+        content: "Indomet — Webbplatser, design & teknisk hjälp för småföretag",
       },
       {
         property: "og:description",
         content:
-          "Webbplatser, animerade videor, sociala medier, logotyper och TV-menyer för småföretag.",
+          "Webbplatser, teknisk hjälp, animerade videor, sociala medier, logotyper och TV-menyer för småföretag.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

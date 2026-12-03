@@ -21,21 +21,21 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-ink/5 bg-background/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5 focus:outline-none">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-primary font-display text-lg font-semibold text-primary-foreground">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink font-display text-lg font-semibold text-background">
             in
           </span>
-          <span className="font-display text-xl font-semibold  text-foreground">Indomet</span>
+          <span className="font-display text-xl font-semibold text-foreground">Indomet</span>
         </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           {links.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-foreground/85 transition-colors hover:text-primary"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
             </a>
@@ -46,15 +46,17 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex rounded-md border border-border bg-card p-0.5 text-xs font-bold"
+            className="inline-flex rounded-full border border-ink/10 bg-card p-1 text-xs font-semibold shadow-sm"
           >
             <Button
               variant="ghost"
               type="button"
               onClick={() => onChangeLang("en")}
               aria-pressed={lang === "en"}
-              className={`rounded-md px-2.5 py-1 transition-colors ${
-                lang === "en" ? "bg-ink text-card" : "text-foreground/75 hover:text-foreground"
+              className={`h-7 rounded-full px-2.5 py-1 transition-colors ${
+                lang === "en"
+                  ? "bg-ink text-background hover:bg-ink hover:text-background"
+                  : "text-muted-foreground hover:bg-transparent hover:text-foreground"
               }`}
             >
               EN
@@ -64,8 +66,10 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
               type="button"
               onClick={() => onChangeLang("sv")}
               aria-pressed={lang === "sv"}
-              className={`rounded-md px-2.5 py-1 transition-colors ${
-                lang === "sv" ? "bg-ink text-card" : "text-foreground/75 hover:text-foreground"
+              className={`h-7 rounded-full px-2.5 py-1 transition-colors ${
+                lang === "sv"
+                  ? "bg-ink text-background hover:bg-ink hover:text-background"
+                  : "text-muted-foreground hover:bg-transparent hover:text-foreground"
               }`}
             >
               SV
@@ -74,7 +78,7 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
 
           <a
             href="#contact"
-            className="ink-btn hidden bg-primary px-4 py-2 text-sm text-primary-foreground sm:inline-flex"
+            className="ink-btn hidden bg-primary px-5 py-2.5 text-sm text-primary-foreground sm:inline-flex"
           >
             {copy.cta}
           </a>
@@ -85,7 +89,7 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
             onClick={() => setOpen((v) => !v)}
             aria-label={copy.menuLabel}
             aria-expanded={open}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-card text-foreground shadow-sm md:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
@@ -95,15 +99,15 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
       {open ? (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-4 py-4 md:hidden"
+          className="border-t border-ink/5 bg-background px-4 py-5 md:hidden"
         >
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {links.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="font-display text-base font-bold text-foreground hover:text-primary"
+                className="font-display text-base font-semibold text-foreground hover:text-primary"
               >
                 {item.label}
               </a>
@@ -111,7 +115,7 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="ink-btn mt-1 bg-primary px-4 py-2.5 text-sm text-primary-foreground"
+              className="ink-btn mt-1 self-start bg-primary px-5 py-2.5 text-sm text-primary-foreground"
             >
               {copy.cta}
             </a>

@@ -1,5 +1,6 @@
 # Current tasks
 
-- [x] Blend the earlier playful styling with the current professional layout.
-- [x] Make Swedish the default language and keep English available with `?lang=en`.
-- [x] Test language behavior and check the updated design in the preview.
+- [x] Modernize the visual design and give project images more space.
+- [x] Replace the softer website and TV menu captures with higher-resolution assets.
+- [x] Add technical help for small businesses to services and the contact form in both languages.
+- [x] Test the updated rules and check the desktop and mobile preview.
