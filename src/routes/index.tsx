@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 
 import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
 import macsWebsiteAsset from "@/assets/macs-website-hd.png.asset.json";
-import tvMenuAsset from "@/assets/macs-tv-menu-hd.png.asset.json";
+import tvMenuAsset from "@/assets/macs-tv-menu-actual.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/ContactSection";
 import { IndometHeader } from "@/components/IndometHeader";
@@ -161,8 +161,8 @@ function Index() {
                       image: tvMenuAsset.url,
                       alt: copy.work.tvMenus.imgAlt,
                       title: copy.work.tvMenus.tag,
-                      width: 3840,
-                      height: 2160,
+                      width: 1920,
+                      height: 1080,
                     },
                     {
                       image: brochureAsset.url,

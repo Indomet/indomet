@@ -2,7 +2,7 @@ import { ArrowUpRight, Film, Play } from "lucide-react";
 
 import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
 import macsWebsiteAsset from "@/assets/macs-website-hd.png.asset.json";
-import tvMenuAsset from "@/assets/macs-tv-menu-hd.png.asset.json";
+import tvMenuAsset from "@/assets/macs-tv-menu-actual.jpg.asset.json";
 import type { Copy } from "@/lib/i18n";
 
 interface WorkAndSocialsProps {
@@ -25,10 +25,10 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
     {
       key: "tv-menus",
       image: tvMenuAsset.url,
-      width: 3840,
-      height: 2160,
+      width: 1920,
+      height: 1080,
       href: null,
-      imgClass: "object-cover object-center",
+      imgClass: "object-contain bg-ink",
       featured: false,
       ...work.tvMenus,
     },
