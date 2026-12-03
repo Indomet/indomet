@@ -1,10 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowDownRight, Code2, Film, Globe, Palette, Share2, Tv } from "lucide-react";
+import { ArrowDownRight, BookOpen, Code2, Film, Globe, Palette, Share2, Tv } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
 import macsImg from "@/assets/macs-gatukok.png";
-import gameImg from "@/assets/chroma-rush.png";
-import menuImg from "@/assets/tv-menu-showcase.png";
+import tvMenuAsset from "@/assets/macs-tv-menu.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/ContactSection";
 import { IndometHeader } from "@/components/IndometHeader";
@@ -22,20 +22,20 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Indomet — Webbplatser, animationer, TV-menyer & varumärken" },
+      { title: "Indomet — Webbplatser, TV-menyer, broschyrer & animationer" },
       {
         name: "description",
         content:
-          "Webbplatser, animerade videor, innehåll för sociala medier, logotyper och TV-menyer för restauranger och småföretag — byggt av en mjukvaruutvecklare.",
+          "Webbplatser, digitala TV-menyer, tryckta broschyrer, animerade videor och logotyper för restauranger och småföretag — byggt av en mjukvaruutvecklare.",
       },
       {
         property: "og:title",
-        content: "Indomet — Webbplatser, animationer, TV-menyer & varumärken",
+        content: "Indomet — Webbplatser, TV-menyer, broschyrer & animationer",
       },
       {
         property: "og:description",
         content:
-          "Webbplatser, animerade videor, sociala medier, logotyper och TV-menyer för småföretag.",
+          "Webbplatser, TV-menyer, broschyrer, animerade videor och logotyper för småföretag.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,6 +50,7 @@ const SERVICE_ICONS: Record<ServiceOption, typeof Globe> = {
   social: Share2,
   branding: Palette,
   "tv-menu": Tv,
+  brochure: BookOpen,
   other: Globe,
 };
 
@@ -119,16 +120,16 @@ function Index() {
                   tag: copy.work.macs.tag,
                 },
                 {
-                  image: gameImg,
-                  alt: copy.work.chroma.imgAlt,
-                  title: copy.work.chroma.title,
-                  tag: copy.work.chroma.tag,
-                },
-                {
-                  image: menuImg,
+                  image: tvMenuAsset.url,
                   alt: copy.work.tvMenus.imgAlt,
                   title: copy.work.tvMenus.title,
                   tag: copy.work.tvMenus.tag,
+                },
+                {
+                  image: brochureAsset.url,
+                  alt: copy.work.brochure.imgAlt,
+                  title: copy.work.brochure.title,
+                  tag: copy.work.brochure.tag,
                 },
               ].map((project) => (
                 <a key={project.title} href="#work" className="group min-w-0">
@@ -185,11 +186,7 @@ function Index() {
           </div>
         </section>
 
-        <WorkAndSocials
-          work={copy.work}
-          socials={copy.socials}
-          onSelectService={setSelectedService}
-        />
+        <WorkAndSocials work={copy.work} socials={copy.socials} />
 
         <section id="about" className="scroll-mt-20 py-16 sm:py-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
@@ -258,14 +255,6 @@ function Index() {
               className="hover:text-primary"
             >
               YouTube
-            </a>
-            <a
-              href="https://www.instagram.com/indomet_toons"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-primary"
-            >
-              Instagram
             </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.indomet.colormatch"

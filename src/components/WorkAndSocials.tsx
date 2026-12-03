@@ -1,22 +1,48 @@
-import { ArrowUpRight, Film, Instagram, Play, Tv } from "lucide-react";
+import { ArrowUpRight, Film, Play } from "lucide-react";
 
-import chromaRushImg from "@/assets/chroma-rush.png";
+import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
 import macsGatukokImg from "@/assets/macs-gatukok.png";
-import tvMenuImg from "@/assets/tv-menu-showcase.png";
-import type { ServiceOption } from "@/lib/contact";
+import tvMenuAsset from "@/assets/macs-tv-menu.jpg.asset.json";
 import type { Copy } from "@/lib/i18n";
 
 interface WorkAndSocialsProps {
   work: Copy["work"];
   socials: Copy["socials"];
-  onSelectService: (service: ServiceOption) => void;
 }
 
-export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocialsProps) {
+export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
+  const featuredProjects = [
+    {
+      key: "macs",
+      image: macsGatukokImg,
+      href: "https://macsgatukok.se/",
+      imgClass: "object-cover object-top",
+      bg: "bg-ink",
+      ...work.macs,
+    },
+    {
+      key: "tv-menus",
+      image: tvMenuAsset.url,
+      href: "https://www.macsgatukok.se/tv",
+      imgClass: "object-cover object-center",
+      bg: "bg-ink",
+      ...work.tvMenus,
+    },
+    {
+      key: "brochure",
+      image: brochureAsset.url,
+      href: "https://www.macsgatukok.se/brosyr/",
+      imgClass: "object-cover object-top",
+      bg: "bg-surface-warm",
+      ...work.brochure,
+    },
+  ];
+
   const channels = [
     {
       name: "TikTok",
       handle: "@indomet_toons",
+      stat: socials.tiktokStat,
       href: "https://www.tiktok.com/@indomet_toons",
       desc: socials.tiktokDesc,
       bg: "bg-mint/25",
@@ -26,20 +52,12 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
     {
       name: "YouTube",
       handle: "@indomet",
+      stat: socials.youtubeStat,
       href: "https://www.youtube.com/@indomet",
       desc: socials.youtubeDesc,
       bg: "bg-primary/10",
       iconBg: "bg-primary text-primary-foreground",
       icon: Play,
-    },
-    {
-      name: "Instagram",
-      handle: "@indomet_toons",
-      href: "https://www.instagram.com/indomet_toons",
-      desc: socials.instagramDesc,
-      bg: "bg-sun/35",
-      iconBg: "bg-sun",
-      icon: Instagram,
     },
   ];
 
@@ -53,90 +71,55 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            <article className="ink-card ink-card-hover flex flex-col overflow-hidden">
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-ink">
-                <img
-                  src={macsGatukokImg}
-                  alt={work.macs.imgAlt}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-bold uppercase  text-primary">{work.macs.tag}</span>
-                <h3 className="mt-1.5 text-2xl font-semibold">{work.macs.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {work.macs.description}
-                </p>
-                <div className="mt-5">
-                  <a
-                    href="https://macsgatukok.se/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ink-btn bg-primary px-4 py-2 text-sm text-primary-foreground"
-                  >
-                    {work.macs.cta}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+            {featuredProjects.map((project) => (
+              <article key={project.key} className="ink-card ink-card-hover flex flex-col overflow-hidden">
+                <div className={`aspect-[16/10] w-full overflow-hidden border-b border-border ${project.bg}`}>
+                  <img
+                    src={project.image}
+                    alt={project.imgAlt}
+                    className={`h-full w-full ${project.imgClass}`}
+                  />
                 </div>
-              </div>
-            </article>
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="text-xs font-bold uppercase text-primary">{project.tag}</span>
+                  <h3 className="mt-1.5 text-2xl font-semibold">{project.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {project.description}
+                  </p>
+                  <div className="mt-5">
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ink-btn bg-primary px-4 py-2 text-sm text-primary-foreground"
+                    >
+                      {project.cta}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
 
-            <article className="ink-card ink-card-hover flex flex-col overflow-hidden">
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-ink">
-                <img
-                  src={chromaRushImg}
-                  alt={work.chroma.imgAlt}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-bold uppercase  text-primary">{work.chroma.tag}</span>
-                <h3 className="mt-1.5 text-2xl font-semibold">{work.chroma.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {work.chroma.description}
-                </p>
-                <div className="mt-5">
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.indomet.colormatch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ink-btn bg-primary px-4 py-2 text-sm text-primary-foreground"
-                  >
-                    {work.chroma.cta}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article className="ink-card ink-card-hover flex flex-col overflow-hidden">
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-warm">
-                <img
-                  src={tvMenuImg}
-                  alt={work.tvMenus.imgAlt}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-bold uppercase  text-primary">
-                  {work.tvMenus.tag}
-                </span>
-                <h3 className="mt-1.5 text-2xl font-semibold">{work.tvMenus.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {work.tvMenus.description}
-                </p>
-                <div className="mt-5">
-                  <a
-                    href="#contact"
-                    onClick={() => onSelectService("tv-menu")}
-                    className="ink-btn bg-primary px-4 py-2 text-sm text-primary-foreground"
-                  >
-                    <Tv className="h-4 w-4" />
-                    {work.tvMenus.cta}
-                  </a>
-                </div>
-              </div>
-            </article>
+          <div className="mt-8 flex flex-col items-start justify-between gap-3 rounded-lg border border-border bg-surface-warm/60 px-5 py-4 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase text-muted-foreground">
+                {work.chroma.tag}
+              </p>
+              <p className="mt-0.5 text-sm text-foreground">
+                <span className="font-semibold">{work.chroma.title}</span> — {work.chroma.description}
+              </p>
+            </div>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.indomet.colormatch"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 hover:text-primary"
+            >
+              {work.chroma.cta}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </section>
@@ -151,7 +134,7 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
             <p className="mt-3 text-base text-muted-foreground sm:text-lg">{socials.intro}</p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {channels.map((ch) => {
               const Icon = ch.icon;
               return (
@@ -171,7 +154,12 @@ export function WorkAndSocials({ work, socials, onSelectService }: WorkAndSocial
                       </span>
                       <ArrowUpRight className="h-5 w-5 text-foreground" />
                     </div>
-                    <h3 className="mt-5 text-2xl font-semibold">{ch.name}</h3>
+                    <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-2xl font-semibold">{ch.name}</h3>
+                      <span className="font-display text-sm font-bold text-foreground">
+                        {ch.stat}
+                      </span>
+                    </div>
                     <p className="font-display text-sm font-bold text-primary">{ch.handle}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ch.desc}</p>
                   </div>

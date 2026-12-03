@@ -9,6 +9,7 @@ export const SERVICE_OPTIONS = [
   "social",
   "branding",
   "tv-menu",
+  "brochure",
   "other",
 ] as const;
 

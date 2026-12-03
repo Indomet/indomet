@@ -17,6 +17,20 @@ describe("Contact form validation", () => {
     expect(result.data?.service).toBe("tv-menu");
   });
 
+  it("accepts brochure design inquiries", () => {
+    const result = validateContactForm({
+      name: "Karin Berg",
+      email: "karin@pizzeria.se",
+      business: "Bergs Pizzeria",
+      service: "brochure",
+      message: "We need a folded A4 takeaway menu brochure for print.",
+      website_trap: "",
+    });
+
+    expect(result.errors).toBeUndefined();
+    expect(result.data?.service).toBe("brochure");
+  });
+
   it("rejects empty name, invalid email, and too-short message", () => {
     const result = validateContactForm({
       name: "A",

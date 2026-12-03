@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { languageSearch, resolveLanguage } from "@/lib/i18n";
+import { COPY, languageSearch, resolveLanguage } from "@/lib/i18n";
 
 describe("Website language", () => {
   it("uses Swedish when no language is specified", () => {
@@ -15,5 +15,14 @@ describe("Website language", () => {
   it("keeps Swedish URLs clean and makes English shareable", () => {
     expect(languageSearch("sv")).toEqual({});
     expect(languageSearch("en")).toEqual({ lang: "en" });
+  });
+
+  it("includes brochure service and live TikTok/YouTube follower stats in both languages", () => {
+    expect(COPY.sv.services.items.some((item) => item.id === "brochure")).toBe(true);
+    expect(COPY.en.services.items.some((item) => item.id === "brochure")).toBe(true);
+    expect(COPY.sv.socials.tiktokStat).toContain("193K");
+    expect(COPY.sv.socials.youtubeStat).toContain("11,6K");
+    expect(COPY.en.socials.tiktokStat).toContain("193K");
+    expect(COPY.en.socials.youtubeStat).toContain("11.6K");
   });
 });

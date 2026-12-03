@@ -64,14 +64,22 @@ export interface Copy {
       cta: string;
       imgAlt: string;
     };
+    brochure: {
+      tag: string;
+      title: string;
+      description: string;
+      cta: string;
+      imgAlt: string;
+    };
   };
   socials: {
     heading: string;
     intro: string;
     visit: string;
+    tiktokStat: string;
     tiktokDesc: string;
+    youtubeStat: string;
     youtubeDesc: string;
-    instagramDesc: string;
   };
   about: {
     heading: string;
@@ -124,7 +132,7 @@ export const COPY: Record<Lang, Copy> = {
       eyebrow: "For restaurants, cafés & local businesses",
       headline: "Websites, cartoons & content that make small businesses stand out.",
       pitch:
-        "From clean business websites and wall-mounted TV menus to playful animations, logos, and social content — built with care by a software engineer.",
+        "From clean business websites, digital TV menus, and printed brochures to playful animations, logos, and social content — built with care by a software engineer.",
       seeWork: "See my work",
       getInTouch: "Get in touch",
       imgAlt: "Indomet studio illustration showing a website, cartoon sketching, TV menu, and social channels",
@@ -163,6 +171,12 @@ export const COPY: Record<Lang, Copy> = {
           description: "Bright, easy-to-read digital menu screens for restaurants, cafés, and street-food spots.",
           accent: "primary",
         },
+        {
+          id: "brochure",
+          title: "Brochures & print menus",
+          description: "Print-ready folded brochures and takeaway menus designed for restaurants, cafés, and local shops.",
+          accent: "mint",
+        },
       ],
     },
     work: {
@@ -177,29 +191,38 @@ export const COPY: Record<Lang, Copy> = {
         imgAlt: "Screenshot of the Mac's Gatukök restaurant website",
       },
       chroma: {
-        tag: "Mobile game · Android",
+        tag: "Side project · Android",
         title: "Chroma Rush: Color Runner",
         description:
-          "My own fast-paced color-reflex arcade game published on Google Play — built from scratch with smooth 60 FPS one-thumb gameplay.",
-        cta: "Get it on Google Play",
-        imgAlt: "Gameplay screenshots and app icon of Chroma Rush: Color Runner",
+          "Alongside client work, I also built and published my own color-reflex arcade game on Google Play.",
+        cta: "View on Google Play",
+        imgAlt: "Chroma Rush: Color Runner mobile game",
       },
       tvMenus: {
-        tag: "In-store screens",
-        title: "Digital TV Menus",
+        tag: "Digital TV menus",
+        title: "Mac's Gatukök — TV Menus",
         description:
-          "Custom-designed menu boards for counter TVs and wall screens — clear pricing, appetizing visuals, and quick menu updates.",
-        cta: "Ask about TV menus",
-        imgAlt: "Illustration of a digital TV menu screen inside a modern café",
+          "Live Full HD and 4K menu screens built for Mac's Gatukök — classic and modern themes, scheduled lunch menus, and pricing synced from the website.",
+        cta: "See TV menus",
+        imgAlt: "Digital TV menu screen designed for Mac's Gatukök",
+      },
+      brochure: {
+        tag: "Print brochure",
+        title: "Mac's Gatukök — Brochure",
+        description:
+          "Print-ready tri-fold A4 takeaway menu with bleed, CMYK files, and two design styles — synced directly with the restaurant's menu.",
+        cta: "See brochure",
+        imgAlt: "Tri-fold restaurant brochure designed for Mac's Gatukök",
       },
     },
     socials: {
       heading: "Cartoons & channels",
-      intro: "Want to see the animation style? Watch my original cartoons on TikTok, YouTube, and Instagram.",
+      intro: "Want to see the animation style? Watch my original cartoons on TikTok and YouTube.",
       visit: "Watch on",
+      tiktokStat: "193K followers",
       tiktokDesc: "Short animated comedy clips and character skits.",
+      youtubeStat: "11.6K subscribers",
       youtubeDesc: "Original Indomet cartoons, animations, and creative videos.",
-      instagramDesc: "Reels, cartoon art, and behind-the-scenes sketches.",
     },
     about: {
       heading: "Built by a software engineer with a cartoonist's eye",
@@ -242,6 +265,7 @@ export const COPY: Record<Lang, Copy> = {
         social: "Social media content",
         branding: "Logo & branding",
         "tv-menu": "TV menu screens",
+        brochure: "Brochure & print menu",
         other: "Something else / mix of services",
       },
       messageLabel: "Tell me about your project",
@@ -263,7 +287,7 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     footer: {
-      tagline: "Websites, cartoons, TV menus & branding for small businesses.",
+      tagline: "Websites, TV menus, brochures, cartoons & branding for small businesses.",
       rights: "Indomet. All rights reserved.",
     },
   },
@@ -281,7 +305,7 @@ export const COPY: Record<Lang, Copy> = {
       eyebrow: "För restauranger, caféer och lokala företag",
       headline: "Webbplatser, animationer & innehåll som får småföretag att synas.",
       pitch:
-        "Från snabba hemsidor och digitala TV-menyer till tecknade videor, logotyper och sociala medier — byggt ordentligt av en mjukvaruutvecklare.",
+        "Från snabba hemsidor, digitala TV-menyer och tryckta broschyrer till tecknade videor, logotyper och sociala medier — byggt ordentligt av en mjukvaruutvecklare.",
       seeWork: "Se projekt",
       getInTouch: "Kontakta mig",
       imgAlt: "Illustration för Indomet med hemsida, tecknande, TV-meny och sociala kanaler",
@@ -320,6 +344,12 @@ export const COPY: Record<Lang, Copy> = {
           description: "Tydliga och snygga digitala menyskärmar för restauranger, caféer och gatukök.",
           accent: "primary",
         },
+        {
+          id: "brochure",
+          title: "Broschyrer & trycksaker",
+          description: "Tryckfärdiga vikta broschyrer och takeaway-menyer för restauranger, caféer och lokala butiker.",
+          accent: "mint",
+        },
       ],
     },
     work: {
@@ -334,29 +364,38 @@ export const COPY: Record<Lang, Copy> = {
         imgAlt: "Skärmbild av restauranghemsidan för Mac's Gatukök",
       },
       chroma: {
-        tag: "Mobilspel · Android",
+        tag: "Sidoprojekt · Android",
         title: "Chroma Rush: Color Runner",
         description:
-          "Mitt eget snabba arkadspel på Google Play — byggt från grunden med mjuk 60 FPS-känsla och enkel enhandsstyrning.",
-        cta: "Hämta på Google Play",
-        imgAlt: "Skärmbilder och appikon för spelet Chroma Rush: Color Runner",
+          "Vid sidan av kundprojekt har jag även byggt och publicerat mitt eget arkadspel på Google Play.",
+        cta: "Visa på Google Play",
+        imgAlt: "Mobilspelet Chroma Rush: Color Runner",
       },
       tvMenus: {
-        tag: "Skärmar i lokalen",
-        title: "Digitala TV-menyer",
+        tag: "Digitala TV-menyer",
+        title: "Mac's Gatukök — TV-menyer",
         description:
-          "Skräddarsydda menytavlor för TV-skärmar bakom disken — lättlästa priser, snygga bilder och enkla uppdateringar.",
-        cta: "Fråga om TV-menyer",
-        imgAlt: "Illustration av en digital TV-meny i ett modernt café",
+          "Riktiga Full HD- och 4K-menyskärmar byggda för Mac's Gatukök — klassisk och modern stil, schemalagd lunchmeny och priser synkade med hemsidan.",
+        cta: "Se TV-menyer",
+        imgAlt: "Digital TV-meny designad för Mac's Gatukök",
+      },
+      brochure: {
+        tag: "Tryckt broschyr",
+        title: "Mac's Gatukök — Broschyr",
+        description:
+          "Tryckfärdig trefalsad A4-broschyr med utfall, CMYK-filer och två designstilar — alltid uppdaterad från restaurangens meny.",
+        cta: "Se broschyr",
+        imgAlt: "Trefalsad restaurangbroschyr designad för Mac's Gatukök",
       },
     },
     socials: {
       heading: "Animationer & kanaler",
-      intro: "Nyfiken på animationsstilen? Kolla in mina egna tecknade videor på TikTok, YouTube och Instagram.",
+      intro: "Nyfiken på animationsstilen? Kolla in mina egna tecknade videor på TikTok och YouTube.",
       visit: "Se på",
+      tiktokStat: "193K följare",
       tiktokDesc: "Korta animerade komediklipp och karaktärssketcher.",
+      youtubeStat: "11,6K prenumeranter",
       youtubeDesc: "Egna tecknade filmer, animationer och kreativa videor.",
-      instagramDesc: "Reels, tecknade bilder och skisser bakom kulisserna.",
     },
     about: {
       heading: "Byggt av en mjukvaruutvecklare med öga för design",
@@ -399,6 +438,7 @@ export const COPY: Record<Lang, Copy> = {
         social: "Innehåll för sociala medier",
         branding: "Logotyp & varumärke",
         "tv-menu": "TV-menyer",
+        brochure: "Broschyr & trycksaker",
         other: "Annat / flera tjänster",
       },
       messageLabel: "Berätta om ditt projekt",
@@ -420,7 +460,7 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     footer: {
-      tagline: "Webbplatser, animationer, TV-menyer & varumärke för småföretag.",
+      tagline: "Webbplatser, TV-menyer, broschyrer, animationer & varumärke för småföretag.",
       rights: "Indomet. Alla rättigheter förbehållna.",
     },
   },
