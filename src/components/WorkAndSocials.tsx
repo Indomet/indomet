@@ -1,45 +1,39 @@
 import { ArrowUpRight, Film, Play } from "lucide-react";
 
-import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
-import macsWebsiteAsset from "@/assets/macs-website-hd.png.asset.json";
-import tvMenuAsset from "@/assets/macs-tv-menu-actual.jpg.asset.json";
 import type { Copy } from "@/lib/i18n";
+import { PORTFOLIO_IMAGES } from "@/lib/portfolio-images";
 
 interface WorkAndSocialsProps {
   work: Copy["work"];
   socials: Copy["socials"];
 }
 
+const WORK_IMAGE_SIZES = "(min-width: 1280px) 815px, (min-width: 1024px) 64vw, 94vw";
+
 export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
   const featuredProjects = [
     {
       key: "macs",
-      image: macsWebsiteAsset.url,
-      width: 2880,
-      height: 1800,
+      image: PORTFOLIO_IMAGES.macs,
       href: "https://macsgatukok.se/",
+      frameClass: "aspect-[16/10] bg-ink",
       imgClass: "object-cover object-top",
-      featured: true,
       ...work.macs,
     },
     {
       key: "tv-menus",
-      image: tvMenuAsset.url,
-      width: 1920,
-      height: 1080,
+      image: PORTFOLIO_IMAGES.tvMenus,
       href: null,
-      imgClass: "object-contain bg-ink",
-      featured: false,
+      frameClass: "aspect-video bg-ink",
+      imgClass: "object-contain",
       ...work.tvMenus,
     },
     {
       key: "brochure",
-      image: brochureAsset.url,
-      width: 3134,
-      height: 2234,
+      image: PORTFOLIO_IMAGES.brochure,
       href: null,
-      imgClass: "object-cover object-center",
-      featured: false,
+      frameClass: "aspect-[1600/1141] bg-card",
+      imgClass: "object-contain",
       ...work.brochure,
     },
   ];
@@ -78,33 +72,29 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div className="mt-12 grid gap-6">
             {featuredProjects.map((project) => (
               <article
                 key={project.key}
-                className={`group overflow-hidden rounded-[1.5rem] border border-ink/10 bg-card shadow-xl shadow-ink/5 ${
-                  project.featured ? "lg:col-span-2 lg:grid lg:grid-cols-[1.3fr_0.7fr]" : ""
-                }`}
+                className="overflow-hidden rounded-[1.5rem] border border-ink/10 bg-card shadow-xl shadow-ink/5 lg:grid lg:grid-cols-[1.35fr_0.65fr]"
               >
-                <div
-                  className={`overflow-hidden bg-secondary ${
-                    project.featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[22rem]" : "aspect-[16/10]"
-                  }`}
-                >
+                <div className={`overflow-hidden ${project.frameClass}`}>
                   <img
-                    src={project.image}
+                    src={project.image.src}
+                    srcSet={project.image.srcSet}
+                    sizes={WORK_IMAGE_SIZES}
                     alt={project.imgAlt}
-                    width={project.width}
-                    height={project.height}
+                    width={project.image.width}
+                    height={project.image.height}
                     loading="lazy"
                     decoding="async"
-                    className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${project.imgClass}`}
+                    className={`h-full w-full ${project.imgClass}`}
                   />
                 </div>
-                <div className="flex flex-col p-6 sm:p-8">
+                <div className="flex flex-col justify-center p-6 sm:p-8">
                   <span className="text-xs font-semibold uppercase text-primary">{project.tag}</span>
                   <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{project.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {project.description}
                   </p>
                   {project.href ? (

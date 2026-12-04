@@ -12,15 +12,13 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import brochureAsset from "@/assets/macs-brochure.jpg.asset.json";
-import macsWebsiteAsset from "@/assets/macs-website-hd.png.asset.json";
-import tvMenuAsset from "@/assets/macs-tv-menu-actual.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/ContactSection";
 import { IndometHeader } from "@/components/IndometHeader";
 import { WorkAndSocials } from "@/components/WorkAndSocials";
 import type { ServiceOption } from "@/lib/contact";
 import { COPY, languageSearch, resolveLanguage, type Lang } from "@/lib/i18n";
+import { PORTFOLIO_IMAGES } from "@/lib/portfolio-images";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { lang?: Lang } => {
@@ -146,10 +144,12 @@ function Index() {
                     </span>
                   </div>
                   <img
-                    src={macsWebsiteAsset.url}
+                    src={PORTFOLIO_IMAGES.macs.src}
+                    srcSet={PORTFOLIO_IMAGES.macs.srcSet}
+                    sizes="(min-width: 1280px) 580px, (min-width: 1024px) 44vw, 92vw"
                     alt={copy.work.macs.imgAlt}
-                    width={2880}
-                    height={1800}
+                    width={PORTFOLIO_IMAGES.macs.width}
+                    height={PORTFOLIO_IMAGES.macs.height}
                     fetchPriority="high"
                     className="aspect-[16/10] w-full rounded-[1.25rem] object-cover object-top"
                   />
@@ -158,18 +158,16 @@ function Index() {
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
                   {[
                     {
-                      image: tvMenuAsset.url,
+                      image: PORTFOLIO_IMAGES.tvMenus,
                       alt: copy.work.tvMenus.imgAlt,
                       title: copy.work.tvMenus.tag,
-                      width: 1920,
-                      height: 1080,
+                      bgClass: "bg-ink",
                     },
                     {
-                      image: brochureAsset.url,
+                      image: PORTFOLIO_IMAGES.brochure,
                       alt: copy.work.brochure.imgAlt,
                       title: copy.work.brochure.tag,
-                      width: 3134,
-                      height: 2234,
+                      bgClass: "bg-card",
                     },
                   ].map((project) => (
                     <div
@@ -177,11 +175,13 @@ function Index() {
                       className="overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-lg shadow-ink/5"
                     >
                       <img
-                        src={project.image}
+                        src={project.image.src}
+                        srcSet={project.image.srcSet}
+                        sizes="(min-width: 1280px) 286px, (min-width: 1024px) 22vw, 45vw"
                         alt={project.alt}
-                        width={project.width}
-                        height={project.height}
-                        className="aspect-[16/9] w-full object-cover"
+                        width={project.image.width}
+                        height={project.image.height}
+                        className={`aspect-[16/10] w-full object-contain ${project.bgClass}`}
                       />
                       <p className="px-3 py-3 text-xs font-semibold sm:px-4 sm:text-sm">
                         {project.title}

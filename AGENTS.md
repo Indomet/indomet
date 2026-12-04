@@ -37,3 +37,4 @@ use the editor.
 - **Bilingual copy via URL search param:** Keep English and Swedish strings in `src/lib/i18n.ts` and read/update the active language through the `?lang=sv` search parameter on `/` so links stay shareable.
 
 - **Presentation tokens:** Keep shared surface, border, accent, and control styling in `src/styles.css`, and use the shared Button for button controls so the visual system stays consistent.
+- **Responsive portfolio images:** Define multi-width Lanczos-resampled WebP `srcSet` sets in `src/lib/portfolio-images.ts` with matching `sizes` attributes on every `<img>` so browsers render crisp near-1:1 pixels instead of downscaling multi-megapixel screenshots on 1x displays.

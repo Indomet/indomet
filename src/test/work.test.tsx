@@ -13,4 +13,19 @@ describe("Featured work", () => {
     expect(screen.queryByRole("link", { name: COPY.sv.work.tvMenus.cta })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: COPY.sv.work.brochure.cta })).not.toBeInTheDocument();
   });
+
+  it("serves responsive multi-width srcset images to avoid browser downscaling pixelation", () => {
+    render(<WorkAndSocials work={COPY.sv.work} socials={COPY.sv.socials} />);
+
+    for (const alt of [
+      COPY.sv.work.macs.imgAlt,
+      COPY.sv.work.tvMenus.imgAlt,
+      COPY.sv.work.brochure.imgAlt,
+    ]) {
+      const img = screen.getByRole("img", { name: alt });
+      expect(img.getAttribute("srcset")).toContain("720w");
+      expect(img.getAttribute("srcset")).toContain("1600w");
+      expect(img.getAttribute("sizes")).toBeTruthy();
+    }
+  });
 });
