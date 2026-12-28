@@ -22,7 +22,7 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/5 bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5 focus:outline-none">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink font-display text-lg font-semibold text-background">
             in
@@ -46,14 +46,14 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex rounded-full border border-ink/10 bg-card p-1 text-xs font-semibold shadow-sm"
+            className="inline-flex rounded-lg border border-border bg-card p-1 text-xs font-semibold"
           >
             <Button
               variant="ghost"
               type="button"
               onClick={() => onChangeLang("en")}
               aria-pressed={lang === "en"}
-              className={`h-7 rounded-full px-2.5 py-1 transition-colors ${
+              className={`h-7 rounded-md px-2.5 py-1 transition-colors ${
                 lang === "en"
                   ? "bg-ink text-background hover:bg-ink hover:text-background"
                   : "text-muted-foreground hover:bg-transparent hover:text-foreground"
@@ -66,7 +66,7 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
               type="button"
               onClick={() => onChangeLang("sv")}
               aria-pressed={lang === "sv"}
-              className={`h-7 rounded-full px-2.5 py-1 transition-colors ${
+              className={`h-7 rounded-md px-2.5 py-1 transition-colors ${
                 lang === "sv"
                   ? "bg-ink text-background hover:bg-ink hover:text-background"
                   : "text-muted-foreground hover:bg-transparent hover:text-foreground"

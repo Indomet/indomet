@@ -30,7 +30,7 @@
  */
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -80,29 +80,29 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.988 0.008 85);
-  --foreground: oklch(0.19 0.02 265);
-  --ink: oklch(0.18 0.02 265);
-  --surface-warm: oklch(0.96 0.016 83);
-  --card: oklch(0.998 0.004 85);
-  --card-foreground: oklch(0.19 0.02 265);
-  --popover: oklch(0.998 0.004 85);
+  --background: oklch(0.985 0.003 250);
+  --foreground: oklch(0.235 0.035 260);
+  --ink: oklch(0.235 0.035 260);
+  --surface-warm: oklch(0.955 0.008 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0.035 260);
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.19 0.02 265);
-  --primary: oklch(0.6 0.19 32);
+  --primary: oklch(0.48 0.13 255);
   --primary-foreground: oklch(0.995 0.005 85);
-  --secondary: oklch(0.935 0.025 84);
+  --secondary: oklch(0.955 0.008 250);
   --secondary-foreground: oklch(0.19 0.02 265);
-  --muted: oklch(0.935 0.018 84);
+  --muted: oklch(0.955 0.008 250);
   --muted-foreground: oklch(0.42 0.02 265);
-  --accent: oklch(0.88 0.12 86);
+  --accent: oklch(0.94 0.025 250);
   --accent-foreground: oklch(0.19 0.02 265);
-  --sun: oklch(0.89 0.12 86);
-  --mint: oklch(0.85 0.075 175);
+  --sun: oklch(0.94 0.028 85);
+  --mint: oklch(0.935 0.025 180);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.015 80);
-  --input: oklch(0.76 0.02 80);
-  --ring: oklch(0.57 0.18 34);
+  --border: oklch(0.9 0.008 250);
+  --input: oklch(0.83 0.01 250);
+  --ring: oklch(0.48 0.13 255);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -128,7 +128,7 @@
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.68 0.19 34);
+  --primary: oklch(0.75 0.12 250);
   --primary-foreground: oklch(0.14 0.02 265);
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
@@ -208,7 +208,7 @@
   justify-content: center;
   gap: 0.5rem;
   border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-  border-radius: 999px;
+  border-radius: 0.65rem;
   font-family: var(--font-display);
   font-weight: 650;
   transition:

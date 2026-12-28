@@ -64,9 +64,9 @@ const SERVICE_ICONS: Record<ServiceOption, typeof Globe> = {
 };
 
 const ACCENT_BG = {
-  primary: "bg-primary text-primary-foreground",
-  sun: "bg-sun text-foreground",
-  mint: "bg-mint text-foreground",
+  primary: "bg-primary/8 text-primary",
+  sun: "bg-primary/8 text-primary",
+  mint: "bg-primary/8 text-primary",
 } as const;
 
 function Index() {
@@ -93,26 +93,22 @@ function Index() {
       <IndometHeader lang={lang} copy={copy.nav} onChangeLang={handleChangeLang} />
 
       <main>
-        <section className="relative overflow-hidden pb-20 pt-14 sm:pb-24 sm:pt-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-sun/30 blur-3xl"
-          />
+        <section className="relative overflow-hidden border-b border-border pb-16 pt-12 sm:pb-20 sm:pt-20">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+            <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-card px-4 py-2 text-xs font-semibold uppercase text-foreground shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-primary" />
+                <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase text-primary">
+                  <span className="h-2 w-2 rounded-full bg-ink/20" />
                   {copy.hero.eyebrow}
                 </p>
-                <h1 className="mt-6 max-w-2xl text-balance text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-7xl">
+                <h1 className="mt-6 max-w-2xl text-balance text-[2.65rem] font-semibold leading-[1.1] sm:text-6xl lg:text-[3.5rem] xl:text-[3.8rem]">
                   {copy.hero.headline}
                 </h1>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                   {copy.hero.pitch}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="h-12 rounded-full px-6 shadow-none">
+                  <Button asChild size="lg" className="h-12 rounded-lg px-6 shadow-none">
                     <a href="#contact">
                       {copy.hero.getInTouch}
                       <ArrowRight />
@@ -122,7 +118,7 @@ function Index() {
                     asChild
                     variant="outline"
                     size="lg"
-                    className="h-12 rounded-full border-ink/15 bg-card px-6 shadow-none"
+                    className="h-12 rounded-lg border-ink/15 bg-card px-6 shadow-none"
                   >
                     <a href="#work">{copy.hero.seeWork}</a>
                   </Button>
@@ -134,12 +130,12 @@ function Index() {
               </div>
 
               <div>
-                <div className="overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink p-2 shadow-2xl shadow-ink/20">
+                <div className="overflow-hidden rounded-xl border border-ink/10 bg-card p-2 shadow-xl shadow-ink/5">
                   <div className="flex h-9 items-center gap-1.5 px-3">
-                    <span className="h-2 w-2 rounded-full bg-primary" />
-                    <span className="h-2 w-2 rounded-full bg-sun" />
-                    <span className="h-2 w-2 rounded-full bg-mint" />
-                    <span className="ml-3 text-xs font-medium text-background/60">
+                    <span className="h-2 w-2 rounded-full bg-ink/20" />
+                    <span className="h-2 w-2 rounded-full bg-ink/20" />
+                    <span className="h-2 w-2 rounded-full bg-ink/20" />
+                    <span className="ml-3 text-xs font-medium text-muted-foreground">
                       {copy.work.macs.title}
                     </span>
                   </div>
@@ -151,7 +147,7 @@ function Index() {
                     width={PORTFOLIO_IMAGES.macs.width}
                     height={PORTFOLIO_IMAGES.macs.height}
                     fetchPriority="high"
-                    className="aspect-[16/10] w-full rounded-[1.25rem] object-cover object-top"
+                    className="aspect-[16/10] w-full rounded-lg object-cover object-top"
                   />
                 </div>
 
@@ -172,7 +168,7 @@ function Index() {
                   ].map((project) => (
                     <div
                       key={project.title}
-                      className="overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-lg shadow-ink/5"
+                      className="overflow-hidden rounded-lg border border-ink/10 bg-card"
                     >
                       <img
                         src={project.image.src}
@@ -194,7 +190,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="services" className="scroll-mt-20 border-y border-border bg-card py-20 sm:py-28">
+        <section id="services" className="scroll-mt-20 bg-card py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
               <h2 className="max-w-xl text-balance text-4xl font-semibold leading-tight sm:text-5xl">
@@ -205,7 +201,7 @@ function Index() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {copy.services.items.map((item) => {
                 const Icon = SERVICE_ICONS[item.id];
                 const isTechnical = item.id === "technical";
@@ -214,10 +210,10 @@ function Index() {
                     key={item.id}
                     href="#contact"
                     onClick={() => setSelectedService(item.id)}
-                    className={`group rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 ${
+                    className={`group rounded-xl border p-6 transition-colors duration-200 ${
                       isTechnical
                         ? "border-ink bg-ink text-background sm:col-span-2 lg:col-span-3 lg:flex lg:items-center lg:gap-8 lg:px-8"
-                        : "border-ink/10 bg-background text-foreground shadow-sm hover:border-primary/30 hover:shadow-xl hover:shadow-ink/5"
+                        : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-background"
                     }`}
                   >
                     <span
@@ -225,7 +221,7 @@ function Index() {
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <div className="mt-5 lg:mt-0 lg:flex-1">
+                    <div className={`mt-5 ${isTechnical ? "lg:mt-0 lg:flex-1" : ""}`}>
                       <h3 className="text-xl font-semibold">{item.title}</h3>
                       <p
                         className={`mt-2 max-w-3xl text-sm leading-relaxed ${
@@ -251,17 +247,17 @@ function Index() {
 
         <section id="about" className="scroll-mt-20 py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-20">
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun text-foreground">
                 <Code2 className="h-6 w-6" />
               </span>
-              <h2 className="mt-6 text-balance text-4xl font-semibold leading-tight sm:text-5xl">
+              <h2 className="mt-6 break-words text-3xl font-semibold leading-tight sm:text-4xl">
                 {copy.about.heading}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {copy.about.body}
               </p>
-              <p className="mt-6 inline-flex rounded-full bg-mint/35 px-4 py-2 text-sm font-semibold text-foreground">
+              <p className="mt-6 inline-flex rounded-lg bg-surface-warm px-4 py-2 text-sm font-semibold text-foreground">
                 {copy.about.note}
               </p>
             </div>
@@ -298,7 +294,7 @@ function Index() {
         />
       </main>
 
-      <footer className="bg-ink py-10 text-background">
+      <footer className="border-t border-background/15 bg-ink py-10 text-background">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
             <p className="font-display text-lg font-semibold">Indomet</p>

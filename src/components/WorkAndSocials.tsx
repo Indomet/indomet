@@ -45,7 +45,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
       stat: socials.tiktokStat,
       href: "https://www.tiktok.com/@indomet_toons",
       desc: socials.tiktokDesc,
-      iconBg: "bg-mint text-foreground",
+      iconBg: "bg-primary/8 text-primary",
       icon: Film,
     },
     {
@@ -54,7 +54,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
       stat: socials.youtubeStat,
       href: "https://www.youtube.com/@indomet",
       desc: socials.youtubeDesc,
-      iconBg: "bg-primary text-primary-foreground",
+      iconBg: "bg-primary/8 text-primary",
       icon: Play,
     },
   ];
@@ -76,7 +76,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
             {featuredProjects.map((project) => (
               <article
                 key={project.key}
-                className="overflow-hidden rounded-[1.5rem] border border-ink/10 bg-card shadow-xl shadow-ink/5 lg:grid lg:grid-cols-[1.35fr_0.65fr]"
+                className="overflow-hidden rounded-xl border border-border bg-card lg:grid lg:grid-cols-[1.35fr_0.65fr]"
               >
                 <div className={`overflow-hidden ${project.frameClass}`}>
                   <img
@@ -91,7 +91,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
                     className={`h-full w-full ${project.imgClass}`}
                   />
                 </div>
-                <div className="flex flex-col justify-center p-6 sm:p-8">
+                <div className="flex flex-col justify-center border-t border-border p-6 sm:p-8 lg:border-l lg:border-t-0">
                   <span className="text-xs font-semibold uppercase text-primary">{project.tag}</span>
                   <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{project.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -115,7 +115,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-ink/10 bg-surface-warm px-6 py-5 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-surface-warm px-6 py-5 sm:flex-row sm:items-center">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase text-muted-foreground">
                 {work.chroma.tag}
@@ -137,13 +137,13 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
         </div>
       </section>
 
-      <section id="cartoons" className="scroll-mt-20 bg-ink py-20 text-background sm:py-28">
+      <section id="cartoons" className="scroll-mt-20 border-y border-border bg-surface-warm py-20 text-foreground sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
             <h2 className="max-w-xl text-balance text-4xl font-semibold leading-tight sm:text-5xl">
               {socials.heading}
             </h2>
-            <p className="max-w-xl text-base leading-relaxed text-background/65 sm:text-lg lg:justify-self-end">
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:justify-self-end">
               {socials.intro}
             </p>
           </div>
@@ -157,7 +157,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
                   href={ch.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-[1.5rem] border border-background/10 bg-card p-6 text-card-foreground transition-transform duration-200 hover:-translate-y-1 sm:p-8"
+                  className="group rounded-xl border border-border bg-card p-6 text-card-foreground transition-colors duration-200 hover:border-primary/40 sm:p-8"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
