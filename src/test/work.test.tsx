@@ -28,4 +28,15 @@ describe("Featured work", () => {
       expect(img.getAttribute("sizes")).toBeTruthy();
     }
   });
+
+  it("links the animation channels including Instagram", () => {
+    render(<WorkAndSocials work={COPY.sv.work} socials={COPY.sv.socials} />);
+
+    expect(screen.getByRole("link", { name: /Instagram/i })).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/indomet_toons/",
+    );
+    expect(screen.getByRole("link", { name: /TikTok/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /YouTube/i })).toBeInTheDocument();
+  });
 });

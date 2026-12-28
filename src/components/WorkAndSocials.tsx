@@ -1,4 +1,4 @@
-import { ArrowUpRight, Film, Play } from "lucide-react";
+import { ArrowUpRight, Film, Instagram, Play } from "lucide-react";
 
 import type { Copy } from "@/lib/i18n";
 import { PORTFOLIO_IMAGES } from "@/lib/portfolio-images";
@@ -9,6 +9,16 @@ interface WorkAndSocialsProps {
 }
 
 const WORK_IMAGE_SIZES = "(min-width: 1280px) 815px, (min-width: 1024px) 64vw, 94vw";
+
+interface Channel {
+  name: string;
+  handle: string;
+  stat?: string;
+  href: string;
+  desc: string;
+  iconBg: string;
+  icon: typeof Film;
+}
 
 export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
   const featuredProjects = [
@@ -38,7 +48,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
     },
   ];
 
-  const channels = [
+  const channels: Channel[] = [
     {
       name: "TikTok",
       handle: "@indomet_toons",
@@ -47,6 +57,14 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
       desc: socials.tiktokDesc,
       iconBg: "bg-primary/8 text-primary",
       icon: Film,
+    },
+    {
+      name: "Instagram",
+      handle: "@indomet_toons",
+      href: "https://www.instagram.com/indomet_toons/",
+      desc: socials.instagramDesc,
+      iconBg: "bg-primary/8 text-primary",
+      icon: Instagram,
     },
     {
       name: "YouTube",
@@ -148,7 +166,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {channels.map((ch) => {
               const Icon = ch.icon;
               return (
@@ -172,9 +190,11 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
                       <h3 className="text-3xl font-semibold">{ch.name}</h3>
                       <p className="mt-1 text-sm font-semibold text-primary">{ch.handle}</p>
                     </div>
-                    <span className="font-display text-2xl font-semibold text-foreground">
-                      {ch.stat}
-                    </span>
+                    {ch.stat ? (
+                      <span className="font-display text-2xl font-semibold text-foreground">
+                        {ch.stat}
+                      </span>
+                    ) : null}
                   </div>
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{ch.desc}</p>
                   <span className="mt-7 inline-flex items-center gap-1 text-sm font-semibold text-foreground">

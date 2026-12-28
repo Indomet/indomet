@@ -80,6 +80,7 @@ export interface Copy {
     tiktokDesc: string;
     youtubeStat: string;
     youtubeDesc: string;
+    instagramDesc: string;
   };
   about: {
     heading: string;
@@ -223,12 +224,13 @@ export const COPY: Record<Lang, Copy> = {
     },
     socials: {
       heading: "Cartoons & channels",
-      intro: "Want to see the animation style? Watch my original cartoons on TikTok and YouTube.",
+      intro: "Want to see the animation style? Watch my original cartoons on TikTok, Instagram, and YouTube.",
       visit: "Watch on",
       tiktokStat: "193K followers",
       tiktokDesc: "Short animated comedy clips and character skits.",
       youtubeStat: "11.6K subscribers",
       youtubeDesc: "Original Indomet cartoons, animations, and creative videos.",
+      instagramDesc: "Behind-the-scenes animation clips, character art, and short reels.",
     },
     about: {
       heading: "Built by a software engineer with a cartoonist's eye",
@@ -403,12 +405,13 @@ export const COPY: Record<Lang, Copy> = {
     },
     socials: {
       heading: "Animationer & kanaler",
-      intro: "Nyfiken på animationsstilen? Kolla in mina egna tecknade videor på TikTok och YouTube.",
+      intro: "Nyfiken på animationsstilen? Kolla in mina egna tecknade videor på TikTok, Instagram och YouTube.",
       visit: "Se på",
       tiktokStat: "193K följare",
       tiktokDesc: "Korta animerade komediklipp och karaktärssketcher.",
       youtubeStat: "11,6K prenumeranter",
       youtubeDesc: "Egna tecknade filmer, animationer och kreativa videor.",
+      instagramDesc: "Kulisserna bakom animationerna, karaktärsbilder och korta reels.",
     },
     about: {
       heading: "Byggt av en mjukvaruutvecklare med öga för design",

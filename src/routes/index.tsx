@@ -310,6 +310,14 @@ function Index() {
               TikTok
             </a>
             <a
+              href="https://www.instagram.com/indomet_toons/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-sun"
+            >
+              Instagram
+            </a>
+            <a
               href="https://www.youtube.com/@indomet"
               target="_blank"
               rel="noopener noreferrer"
