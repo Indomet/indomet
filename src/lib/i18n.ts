@@ -181,7 +181,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           id: "technical",
-          title: "Technical help for your business",
+          title: "Digital technical solutions",
           description: "Practical help with websites, systems, devices, digital tools, and other technical challenges — explained clearly and solved properly.",
           accent: "sun",
         },
@@ -363,7 +363,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           id: "technical",
-          title: "Teknisk hjälp för företag",
+          title: "Digitala tekniska lösningar",
           description: "Praktisk hjälp med hemsidor, system, enheter, digitala verktyg och andra tekniska utmaningar — tydligt förklarat och ordentligt löst.",
           accent: "sun",
         },
