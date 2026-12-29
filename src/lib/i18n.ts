@@ -80,6 +80,7 @@ export interface Copy {
     tiktokDesc: string;
     youtubeStat: string;
     youtubeDesc: string;
+    instagramStat: string;
     instagramDesc: string;
   };
   about: {
@@ -230,6 +231,7 @@ export const COPY: Record<Lang, Copy> = {
       tiktokDesc: "Short animated comedy clips and character skits.",
       youtubeStat: "11.6K subscribers",
       youtubeDesc: "Original Indomet cartoons, animations, and creative videos.",
+      instagramStat: "8,990 followers",
       instagramDesc: "Behind-the-scenes animation clips, character art, and short reels.",
     },
     about: {
@@ -411,6 +413,7 @@ export const COPY: Record<Lang, Copy> = {
       tiktokDesc: "Korta animerade komediklipp och karaktärssketcher.",
       youtubeStat: "11,6K prenumeranter",
       youtubeDesc: "Egna tecknade filmer, animationer och kreativa videor.",
+      instagramStat: "8 990 följare",
       instagramDesc: "Kulisserna bakom animationerna, karaktärsbilder och korta reels.",
     },
     about: {

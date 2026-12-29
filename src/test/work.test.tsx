@@ -36,6 +36,7 @@ describe("Featured work", () => {
       "href",
       "https://www.instagram.com/indomet_toons/",
     );
+    expect(screen.getByText(COPY.sv.socials.instagramStat)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /TikTok/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /YouTube/i })).toBeInTheDocument();
   });

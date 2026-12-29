@@ -61,6 +61,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
     {
       name: "Instagram",
       handle: "@indomet_toons",
+      stat: socials.instagramStat,
       href: "https://www.instagram.com/indomet_toons/",
       desc: socials.instagramDesc,
       iconBg: "bg-primary/8 text-primary",
