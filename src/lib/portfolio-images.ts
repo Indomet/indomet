@@ -8,11 +8,11 @@ import tv720 from "@/assets/macs-tv-menu-720w.webp.asset.json";
 import tv1080 from "@/assets/macs-tv-menu-1080w.webp.asset.json";
 import tv1600 from "@/assets/macs-tv-menu-1600w.webp.asset.json";
 import tvOrig from "@/assets/macs-tv-menu-actual.jpg.asset.json";
-import website480 from "@/assets/macs-website-480w.webp.asset.json";
-import website720 from "@/assets/macs-website-720w.webp.asset.json";
-import website1080 from "@/assets/macs-website-1080w.webp.asset.json";
-import website1600 from "@/assets/macs-website-1600w.webp.asset.json";
-import websiteOrig from "@/assets/macs-website-hd.png.asset.json";
+import website480 from "@/assets/macs-clean-480w.webp.asset.json";
+import website720 from "@/assets/macs-clean-720w.webp.asset.json";
+import website1080 from "@/assets/macs-clean-1080w.webp.asset.json";
+import website1600 from "@/assets/macs-clean-1600w.webp.asset.json";
+import websiteOrig from "@/assets/macs-clean-2880w.webp.asset.json";
 
 export interface ResponsiveImage {
   src: string;

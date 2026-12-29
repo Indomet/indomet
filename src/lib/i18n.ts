@@ -13,6 +13,9 @@ export function languageSearch(lang: Lang): { lang?: Lang } {
 }
 
 export interface Copy {
+  seo: { title: string; description: string };
+  fallback: { notFound: string; notFoundBody: string; error: string; errorBody: string; retry: string; home: string };
+  audience: { heading: string; likes: string };
   nav: {
     services: string;
     work: string;
@@ -28,7 +31,6 @@ export interface Copy {
     pitch: string;
     seeWork: string;
     getInTouch: string;
-    imgAlt: string;
   };
   services: {
     heading: string;
@@ -43,6 +45,8 @@ export interface Copy {
   work: {
     heading: string;
     intro: string;
+    enlarge: string;
+    close: string;
     macs: {
       tag: string;
       title: string;
@@ -121,6 +125,9 @@ export interface Copy {
 
 export const COPY: Record<Lang, Copy> = {
   en: {
+    seo: { title: "Indomet — Websites, design & digital technical solutions", description: "Websites, digital technical solutions, TV menus, brochures, animation and branding for small businesses — direct contact with a software engineer." },
+    fallback: { notFound: "Page not found", notFoundBody: "The page you're looking for doesn't exist or has been moved.", error: "This page didn't load", errorBody: "Something went wrong. Please try again or return to the homepage.", retry: "Try again", home: "Go home" },
+    audience: { heading: "Creative work with an audience", likes: "TikTok likes" },
     nav: {
       services: "Services",
       work: "Work",
@@ -137,7 +144,6 @@ export const COPY: Record<Lang, Copy> = {
         "From modern websites, digital TV menus, and printed brochures to animations and everyday technical challenges — one reliable partner for your business's digital and creative needs.",
       seeWork: "See my work",
       getInTouch: "Get in touch",
-      imgAlt: "Indomet studio illustration showing a website, cartoon sketching, TV menu, and social channels",
     },
     services: {
       heading: "What I can build for you",
@@ -188,6 +194,8 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     work: {
+      enlarge: "Enlarge image",
+      close: "Close",
       heading: "Featured work",
       intro: "Real projects built, launched, and running out in the wild.",
       macs: {
@@ -245,7 +253,7 @@ export const COPY: Record<Lang, Copy> = {
         {
           number: "01",
           title: "Tell me about your business",
-          description: "Share what you run and what you need — a site, a TV menu, a cartoon, or a fresh brand.",
+          description: "Share what you run and what you need — a website, TV menu, brochure, animation, branding or a digital technical solution.",
         },
         {
           number: "02",
@@ -298,11 +306,14 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     footer: {
-      tagline: "Websites, TV menus, brochures, cartoons & branding for small businesses.",
+      tagline: "Websites, design & digital technical solutions for small businesses.",
       rights: "Indomet. All rights reserved.",
     },
   },
   sv: {
+    seo: { title: "Indomet — Webbplatser, design & digitala tekniska lösningar", description: "Webbplatser, digitala tekniska lösningar, TV-menyer, broschyrer, animationer och varumärke för småföretag — direktkontakt med en mjukvaruutvecklare." },
+    fallback: { notFound: "Sidan hittades inte", notFoundBody: "Sidan du söker finns inte eller har flyttats.", error: "Sidan kunde inte laddas", errorBody: "Något gick fel. Försök igen eller gå tillbaka till startsidan.", retry: "Försök igen", home: "Till startsidan" },
+    audience: { heading: "Kreativt arbete med en publik", likes: "Gilla-markeringar på TikTok" },
     nav: {
       services: "Tjänster",
       work: "Projekt",
@@ -319,7 +330,6 @@ export const COPY: Record<Lang, Copy> = {
         "Från moderna hemsidor, digitala TV-menyer och tryckta broschyrer till animationer och vardagliga tekniska utmaningar — en pålitlig partner för företagets digitala och kreativa behov.",
       seeWork: "Se projekt",
       getInTouch: "Kontakta mig",
-      imgAlt: "Illustration för Indomet med hemsida, tecknande, TV-meny och sociala kanaler",
     },
     services: {
       heading: "Det jag kan bygga åt dig",
@@ -370,6 +380,8 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     work: {
+      enlarge: "Visa större bild",
+      close: "Stäng",
       heading: "Utvalda projekt",
       intro: "Riktiga projekt som är byggda, lanserade och används varje dag.",
       macs: {
@@ -427,7 +439,7 @@ export const COPY: Record<Lang, Copy> = {
         {
           number: "01",
           title: "Berätta om ditt företag",
-          description: "Skriv kort vad du driver och vad du behöver — hemsida, TV-meny, animation eller logotyp.",
+          description: "Skriv kort vad du driver och vad du behöver — hemsida, TV-meny, broschyr, animation, varumärke eller en digital teknisk lösning.",
         },
         {
           number: "02",
@@ -480,7 +492,7 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     footer: {
-      tagline: "Webbplatser, TV-menyer, broschyrer, animationer & varumärke för småföretag.",
+      tagline: "Webbplatser, design & digitala tekniska lösningar för småföretag.",
       rights: "Indomet. Alla rättigheter förbehållna.",
     },
   },

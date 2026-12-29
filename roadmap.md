@@ -1,10 +1,11 @@
 # Current tasks
 
-- [x] Refine the site into a restrained, professional visual design and verify desktop/mobile.
+- [x] Add local image enlargement, top thumbnails and clearly labelled audience trust strip.
+- [x] Polish bilingual metadata, fallback screens, structured service data and service copy.
+- [x] Improve form error focus and mobile menu keyboard control.
+- [x] Replace the restaurant screenshot without the cookie popup; remove unused binary images and styles.
+- [x] Test improvements on desktop and mobile.
+- [ ] Sitemap waits for a published primary address; no placeholder sitemap created.
+- [ ] GitHub connection waits for the owner in Project Settings → Git.
 
-- [x] Modernize the visual design and give project images more space.
-- [x] Replace the softer website and TV menu captures with higher-resolution assets.
-- [x] Add technical help for small businesses to services and the contact form in both languages.
-- [x] Test the updated rules and check the desktop and mobile preview.
-- [ ] Put the project on GitHub using Git sync; connecting the repository requires the user in Project Settings → Git.
-- [ ] Name the technical service "Digitala tekniska lösningar" in the services section (SV/EN) and verify.
+Old CDN pointers remain intentionally: deleting their assets would break earlier previews referencing them.

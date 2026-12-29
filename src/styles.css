@@ -183,25 +183,6 @@
   }
 }
 
-@utility ink-card {
-  background-color: var(--color-card);
-  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-  border-radius: 1.25rem;
-  box-shadow: 0 16px 40px -28px color-mix(in oklab, var(--color-ink) 24%, transparent);
-}
-
-@utility ink-card-hover {
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    border-color 180ms ease;
-  &:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--color-primary) 28%, transparent);
-    box-shadow: 0 24px 48px -28px color-mix(in oklab, var(--color-ink) 28%, transparent);
-  }
-}
-
 @utility ink-btn {
   display: inline-flex;
   align-items: center;

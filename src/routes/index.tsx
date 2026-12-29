@@ -28,27 +28,28 @@ export const Route = createFileRoute("/")({
     }
     return {};
   },
-  head: () => ({
-    meta: [
-      { title: "Indomet — Webbplatser, design & teknisk hjälp för småföretag" },
-      {
-        name: "description",
-        content:
-          "Webbplatser, teknisk hjälp, digitala TV-menyer, broschyrer, animationer och logotyper för restauranger och småföretag — byggt av en mjukvaruutvecklare.",
-      },
-      {
-        property: "og:title",
-        content: "Indomet — Webbplatser, design & teknisk hjälp för småföretag",
-      },
-      {
-        property: "og:description",
-        content:
-          "Webbplatser, teknisk hjälp, TV-menyer, broschyrer, animationer och logotyper för småföretag.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  loaderDeps: ({ search }) => ({ lang: resolveLanguage(search.lang) }),
+  loader: ({ deps }) => ({ lang: deps.lang }),
+  head: ({ loaderData }) => {
+    const copy = COPY[loaderData?.lang ?? "sv"];
+    return {
+      meta: [
+        { title: copy.seo.title },
+        { name: "description", content: copy.seo.description },
+        { property: "og:title", content: copy.seo.title },
+        { property: "og:description", content: copy.seo.description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "Organization", name: "Indomet",
+        description: copy.seo.description,
+        sameAs: ["https://www.tiktok.com/@indomet_toons", "https://www.instagram.com/indomet_toons/", "https://www.youtube.com/@indomet"],
+        hasOfferCatalog: { "@type": "OfferCatalog", name: copy.services.heading,
+          itemListElement: copy.services.items.map(item => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: item.title, description: item.description } })) },
+      }) }],
+    };
+  },
   component: Index,
 });
 
@@ -166,9 +167,10 @@ function Index() {
                       bgClass: "bg-card",
                     },
                   ].map((project) => (
-                    <div
+                    <a
+                      href="#work"
                       key={project.title}
-                      className="overflow-hidden rounded-lg border border-ink/10 bg-card"
+                      className="overflow-hidden rounded-lg border border-ink/10 bg-card transition-colors hover:border-primary/40"
                     >
                       <img
                         src={project.image.src}
@@ -182,11 +184,26 @@ function Index() {
                       <p className="px-3 py-3 text-xs font-semibold sm:px-4 sm:text-sm">
                         {project.title}
                       </p>
-                    </div>
+                    </a>
                   ))}
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section aria-label={copy.audience.heading} className="border-b border-border bg-card py-7">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4">
+            {[{ value: lang === "sv" ? "199,8K" : "199.8K", label: lang === "sv" ? "TikTok-följare" : "TikTok followers", detail: "" },
+              { value: lang === "sv" ? "14,5K" : "14.5K", label: lang === "sv" ? "YouTube-prenumeranter" : "YouTube subscribers", detail: "" },
+              { value: lang === "sv" ? "8 990" : "8,990", label: lang === "sv" ? "Instagram-följare" : "Instagram followers", detail: "" },
+              { value: lang === "sv" ? "2,8M" : "2.8M", label: copy.audience.likes, detail: "" }].map(stat => (
+                <div key={stat.label} className="border-l border-border pl-5">
+                  <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{stat.value}</p>
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">{stat.label}</p>
+                  {stat.detail ? <span className="sr-only">{stat.detail}</span> : null}
+                </div>
+              ))}
           </div>
         </section>
 

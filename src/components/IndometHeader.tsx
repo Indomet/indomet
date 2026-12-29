@@ -1,5 +1,5 @@
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { Copy, Lang } from "@/lib/i18n";
@@ -12,6 +12,14 @@ interface IndometHeaderProps {
 
 export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) {
   const [open, setOpen] = useState(false);
+
+  const menuRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); menuRef.current?.focus(); } };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
 
   const links = [
     { href: "#services", label: copy.services },
@@ -87,6 +95,7 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
             variant="ghost"
             type="button"
             onClick={() => setOpen((v) => !v)}
+            ref={menuRef}
             aria-label={copy.menuLabel}
             aria-expanded={open}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-card text-foreground shadow-sm md:hidden"

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { WorkAndSocials } from "@/components/WorkAndSocials";
@@ -26,6 +26,17 @@ describe("Featured work", () => {
       expect(img.getAttribute("srcset")).toContain("720w");
       expect(img.getAttribute("srcset")).toContain("1600w");
       expect(img.getAttribute("sizes")).toBeTruthy();
+    }
+  });
+
+  it("enlarges private examples locally without external links", () => {
+    render(<WorkAndSocials work={COPY.sv.work} socials={COPY.sv.socials} />);
+    for (const project of [COPY.sv.work.tvMenus, COPY.sv.work.brochure]) {
+      fireEvent.click(screen.getByRole("button", { name: `${COPY.sv.work.enlarge}: ${project.title}` }));
+      const dialog = screen.getByRole("dialog", { name: project.title });
+      expect(within(dialog).getByRole("img", { name: project.imgAlt })).toBeInTheDocument();
+      expect(within(dialog).queryAllByRole("link")).toHaveLength(0);
+      fireEvent.click(within(dialog).getAllByRole("button", { name: COPY.sv.work.close })[0]!);
     }
   });
 

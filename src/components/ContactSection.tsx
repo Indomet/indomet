@@ -1,4 +1,4 @@
-import { CheckCircle2, Mail, Send } from "lucide-react";
+import { CheckCircle2, ChevronDown, Mail, Send } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 import {
@@ -54,7 +54,10 @@ export function ContactSection({
     });
 
     if (!checked.data) {
-      setErrors(checked.errors ?? {});
+      const nextErrors = checked.errors ?? {};
+      setErrors(nextErrors);
+      const first = (["name", "email", "business", "service", "message"] as const).find(field => nextErrors[field]);
+      if (first) e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
@@ -163,10 +166,11 @@ export function ContactSection({
                     onChange={(e) => setName(e.target.value)}
                     placeholder={copy.namePlaceholder}
                     aria-invalid={Boolean(errors.name)}
-                    className="ink-input"
+                    aria-describedby={errors.name ? "contact-name-error" : undefined}
+                    className="ink-input scroll-mt-28"
                   />
                   {fieldError("name") ? (
-                    <p role="alert" className="mt-1 text-xs font-medium text-destructive">
+                    <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-destructive">
                       {fieldError("name")}
                     </p>
                   ) : null}
@@ -186,10 +190,11 @@ export function ContactSection({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={copy.emailPlaceholder}
                     aria-invalid={Boolean(errors.email)}
-                    className="ink-input"
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                    className="ink-input scroll-mt-28"
                   />
                   {fieldError("email") ? (
-                    <p role="alert" className="mt-1 text-xs font-medium text-destructive">
+                    <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-destructive">
                       {fieldError("email")}
                     </p>
                   ) : null}
@@ -209,7 +214,7 @@ export function ContactSection({
                     value={business}
                     onChange={(e) => setBusiness(e.target.value)}
                     placeholder={copy.businessPlaceholder}
-                    className="ink-input"
+                    className="ink-input scroll-mt-28"
                   />
                 </div>
 
@@ -217,12 +222,13 @@ export function ContactSection({
                   <label htmlFor="contact-service" className="mb-1.5 block text-sm font-bold">
                     {copy.serviceLabel}
                   </label>
+                  <div className="relative">
                   <select
                     id="contact-service"
                     name="service"
                     value={selectedService}
                     onChange={(e) => onChangeService(e.target.value as ServiceOption)}
-                    className="ink-input"
+                    className="ink-input appearance-none pr-10"
                   >
                     {SERVICE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -230,6 +236,8 @@ export function ContactSection({
                       </option>
                     ))}
                   </select>
+                  <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  </div>
                 </div>
               </div>
 
@@ -247,10 +255,11 @@ export function ContactSection({
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={copy.messagePlaceholder}
                   aria-invalid={Boolean(errors.message)}
-                  className="ink-input resize-y"
+                    aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  className="ink-input scroll-mt-28 resize-y"
                 />
                 {fieldError("message") ? (
-                  <p role="alert" className="mt-1 text-xs font-medium text-destructive">
+                  <p id="contact-message-error" role="alert" className="mt-1 text-xs font-medium text-destructive">
                     {fieldError("message")}
                   </p>
                 ) : null}

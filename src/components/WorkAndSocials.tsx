@@ -1,4 +1,8 @@
-import { ArrowUpRight, Film, Instagram, Play } from "lucide-react";
+import { ArrowUpRight, Film, Instagram, Play, ZoomIn } from "lucide-react";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 import type { Copy } from "@/lib/i18n";
 import { PORTFOLIO_IMAGES } from "@/lib/portfolio-images";
@@ -48,6 +52,9 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
     },
   ];
 
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const active = featuredProjects.find(project => project.key === activeKey);
+
   const channels: Channel[] = [
     {
       name: "TikTok",
@@ -80,6 +87,15 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
 
   return (
     <>
+      <Dialog open={Boolean(active)} onOpenChange={open => { if (!open) setActiveKey(null); }}>
+        {active ? <DialogContent closeLabel={work.close} className="w-[96vw] max-w-[1600px] gap-3 p-4 sm:p-6">
+          <DialogTitle className="pr-8">{active.title}</DialogTitle>
+          <DialogDescription>{active.description}</DialogDescription>
+          <img src={active.image.src} srcSet={active.image.srcSet} sizes="96vw" alt={active.imgAlt}
+            width={active.image.width} height={active.image.height} className="max-h-[72vh] w-full rounded-lg object-contain" />
+          <Button variant="outline" className="justify-self-end" onClick={() => setActiveKey(null)}>{work.close}</Button>
+        </DialogContent> : null}
+      </Dialog>
       <section id="work" className="scroll-mt-20 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
@@ -97,7 +113,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
                 key={project.key}
                 className="overflow-hidden rounded-xl border border-border bg-card lg:grid lg:grid-cols-[1.35fr_0.65fr]"
               >
-                <div className={`overflow-hidden ${project.frameClass}`}>
+                <button type="button" aria-label={`${work.enlarge}: ${project.title}`} onClick={() => setActiveKey(project.key)} className={`group relative block w-full cursor-zoom-in overflow-hidden ${project.frameClass}`}>
                   <img
                     src={project.image.src}
                     srcSet={project.image.srcSet}
@@ -109,7 +125,10 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
                     decoding="async"
                     className={`h-full w-full ${project.imgClass}`}
                   />
-                </div>
+                  <span className="pointer-events-none absolute bottom-4 right-4 flex items-center gap-2 rounded-lg bg-card/95 px-3 py-2 text-xs font-semibold text-foreground shadow-sm">
+                    <ZoomIn className="h-4 w-4" />{work.enlarge}
+                  </span>
+                </button>
                 <div className="flex flex-col justify-center border-t border-border p-6 sm:p-8 lg:border-l lg:border-t-0">
                   <span className="text-xs font-semibold uppercase text-primary">{project.tag}</span>
                   <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{project.title}</h3>
