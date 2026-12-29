@@ -24,12 +24,12 @@ describe("Website language", () => {
     expect(COPY.en.contact.serviceOptions.technical).toBe("Technical help for my business");
   });
 
-  it("includes brochure service and live TikTok/YouTube follower stats in both languages", () => {
+  it("includes brochure service and owner-supplied TikTok/YouTube follower stats in both languages", () => {
     expect(COPY.sv.services.items.some((item) => item.id === "brochure")).toBe(true);
     expect(COPY.en.services.items.some((item) => item.id === "brochure")).toBe(true);
-    expect(COPY.sv.socials.tiktokStat).toContain("193K");
-    expect(COPY.sv.socials.youtubeStat).toContain("11,6K");
-    expect(COPY.en.socials.tiktokStat).toContain("193K");
-    expect(COPY.en.socials.youtubeStat).toContain("11.6K");
+    expect(COPY.sv.socials.tiktokStat).toContain("199,8K");
+    expect(COPY.sv.socials.youtubeStat).toContain("14,5K");
+    expect(COPY.en.socials.tiktokStat).toContain("199.8K");
+    expect(COPY.en.socials.youtubeStat).toContain("14.5K");
   });
 });
