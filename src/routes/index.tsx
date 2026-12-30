@@ -31,7 +31,9 @@ export const Route = createFileRoute("/")({
   loaderDeps: ({ search }) => ({ lang: resolveLanguage(search.lang) }),
   loader: ({ deps }) => ({ lang: deps.lang }),
   head: ({ loaderData }) => {
-    const copy = COPY[loaderData?.lang ?? "sv"];
+    const lang = loaderData?.lang ?? "sv";
+    const copy = COPY[lang];
+    const canonicalUrl = lang === "en" ? "https://indomet.se/?lang=en" : "https://indomet.se/";
     return {
       meta: [
         { title: copy.seo.title },
@@ -39,10 +41,17 @@ export const Route = createFileRoute("/")({
         { property: "og:title", content: copy.seo.title },
         { property: "og:description", content: copy.seo.description },
         { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      links: [
+        { rel: "canonical", href: canonicalUrl },
+        { rel: "alternate", hrefLang: "sv", href: "https://indomet.se/" },
+        { rel: "alternate", hrefLang: "en", href: "https://indomet.se/?lang=en" },
+        { rel: "alternate", hrefLang: "x-default", href: "https://indomet.se/" },
+      ],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Organization", name: "Indomet",
+        "@context": "https://schema.org", "@type": "Organization", name: "Indomet", url: "https://indomet.se",
         description: copy.seo.description,
         sameAs: ["https://www.tiktok.com/@indomet_toons", "https://www.instagram.com/indomet_toons/", "https://www.youtube.com/@indomet"],
         hasOfferCatalog: { "@type": "OfferCatalog", name: copy.services.heading,

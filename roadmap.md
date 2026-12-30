@@ -5,7 +5,7 @@
 - [x] Improve form error focus and mobile menu keyboard control.
 - [x] Replace the restaurant screenshot without the cookie popup; remove unused binary images and styles.
 - [x] Test improvements on desktop and mobile.
-- [ ] Sitemap waits for a published primary address; no placeholder sitemap created.
-- [ ] GitHub connection waits for the owner in Project Settings → Git.
+- [x] Add sitemap (`public/sitemap.xml`) and `robots.txt` reference for `https://indomet.se/`.
+- [x] Configure GitHub Pages deployment for `indomet.se` with self-contained responsive WebP portfolio images.
 
 Old CDN pointers remain intentionally: deleting their assets would break earlier previews referencing them.

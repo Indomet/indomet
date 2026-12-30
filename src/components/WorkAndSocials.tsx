@@ -46,7 +46,7 @@ export function WorkAndSocials({ work, socials }: WorkAndSocialsProps) {
       key: "brochure",
       image: PORTFOLIO_IMAGES.brochure,
       href: null,
-      frameClass: "aspect-[1600/1141] bg-card",
+      frameClass: "aspect-[1600/1131] bg-card",
       imgClass: "object-contain",
       ...work.brochure,
     },
