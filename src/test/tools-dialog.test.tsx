@@ -6,7 +6,7 @@ import { COPY } from "@/lib/i18n";
 import { TOOLS_LIST } from "@/lib/tools";
 
 describe("Tools dialog in header", () => {
-  it("stays closed by default and opens all 13 external links when clicked", () => {
+  it("stays closed by default and opens all listed external links when clicked", () => {
     render(<IndometHeader lang="sv" copy={COPY.sv.nav} onChangeLang={vi.fn()} />);
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

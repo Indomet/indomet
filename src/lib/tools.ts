@@ -126,17 +126,6 @@ export const TOOLS_LIST: ToolItem[] = [
     },
   },
   {
-    id: "macs-gatukok",
-    title: { sv: "Mac's Gatukök", en: "Mac's Gatukök" },
-    url: "https://www.macsgatukok.se/",
-    category: "apps",
-    badge: { sv: "Kundprojekt", en: "Client site" },
-    description: {
-      sv: "Restauranghemsida i Majorna, Göteborg — meny, omdömen och direktuppringning.",
-      en: "Restaurant website in Majorna, Gothenburg — menu, reviews, and quick calling.",
-    },
-  },
-  {
     id: "chroma-rush",
     title: { sv: "Chroma Rush: Color Runner", en: "Chroma Rush: Color Runner" },
     url: "https://play.google.com/store/apps/details?id=com.indomet.colormatch",
