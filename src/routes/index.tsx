@@ -173,7 +173,7 @@ function Index() {
                       image: PORTFOLIO_IMAGES.brochure,
                       alt: copy.work.brochure.imgAlt,
                       title: copy.work.brochure.tag,
-                      bgClass: "bg-card",
+                      bgClass: "bg-ink",
                     },
                   ].map((project) => (
                     <a
