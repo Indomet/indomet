@@ -21,6 +21,7 @@ export interface Copy {
     work: string;
     cartoons: string;
     about: string;
+    tools: string;
     contact: string;
     cta: string;
     menuLabel: string;
@@ -133,6 +134,7 @@ export const COPY: Record<Lang, Copy> = {
       work: "Work",
       cartoons: "Cartoons",
       about: "About",
+      tools: "Tools",
       contact: "Contact",
       cta: "Get in touch",
       menuLabel: "Toggle menu",
@@ -319,6 +321,7 @@ export const COPY: Record<Lang, Copy> = {
       work: "Projekt",
       cartoons: "Animationer",
       about: "Om mig",
+      tools: "Verktyg",
       contact: "Kontakt",
       cta: "Kontakta mig",
       menuLabel: "Öppna meny",

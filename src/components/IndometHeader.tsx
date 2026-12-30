@@ -1,6 +1,7 @@
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, LayoutGrid, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { ToolsDialog } from "@/components/ToolsDialog";
 import { Button } from "@/components/ui/button";
 import type { Copy, Lang } from "@/lib/i18n";
 
@@ -12,6 +13,7 @@ interface IndometHeaderProps {
 
 export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) {
   const [open, setOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -69,6 +71,15 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
               {item.label}
             </a>
           ))}
+          <Button
+            variant="ghost"
+            type="button"
+            onClick={() => setToolsOpen(true)}
+            className="h-auto gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-ink/[0.04] hover:text-foreground"
+          >
+            <LayoutGrid aria-hidden="true" className="h-3.5 w-3.5 opacity-75" />
+            {copy.tools}
+          </Button>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -136,6 +147,21 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
                 <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
               </a>
             ))}
+            <Button
+              variant="ghost"
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setToolsOpen(true);
+              }}
+              className="h-auto w-full justify-between rounded-none border-b border-border/70 px-0 py-3.5 font-display text-base font-medium tracking-[-0.01em] text-foreground hover:bg-transparent hover:text-primary"
+            >
+              <span className="inline-flex items-center gap-2">
+                <LayoutGrid aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+                {copy.tools}
+              </span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+            </Button>
             <a
               href="#contact"
               onClick={() => setOpen(false)}
@@ -146,6 +172,8 @@ export function IndometHeader({ lang, copy, onChangeLang }: IndometHeaderProps) 
           </div>
         </nav>
       ) : null}
+
+      <ToolsDialog open={toolsOpen} onOpenChange={setToolsOpen} lang={lang} />
     </header>
   );
 }
