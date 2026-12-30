@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronDown, Mail, Send } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, ChevronDown, Mail, Send } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 import {
@@ -92,22 +92,29 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="scroll-mt-20 bg-ink py-20 text-background sm:py-28"
+      className="on-ink relative scroll-mt-20 overflow-hidden bg-ink py-20 text-background sm:py-28"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-5 lg:pt-8">
-          <h2 className="text-balance text-4xl font-semibold leading-tight sm:text-5xl">
+      <div aria-hidden="true" className="ambient-glow-ink pointer-events-none absolute -left-48 -top-48 h-[40rem] w-[40rem]" />
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <div className="lg:col-span-5 lg:pt-6">
+          <p className="eyebrow text-primary-soft">{lang === "sv" ? "Kontakt" : "Contact"}</p>
+          <h2 className="mt-4 text-4xl font-semibold sm:text-5xl">
             {copy.heading}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-background/65 sm:text-lg">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-background/75 sm:text-lg">
             {copy.intro}
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-7 inline-flex items-center gap-2 font-display text-base font-semibold text-background underline decoration-primary decoration-2 underline-offset-4 hover:text-sun"
+            className="group mt-9 inline-flex max-w-full items-center gap-3.5 rounded-xl border border-background/15 bg-background/[0.04] py-3 pl-3 pr-4 transition-colors hover:border-background/35 hover:bg-background/[0.08]"
           >
-            <Mail className="h-4 w-4 text-primary" />
-            {CONTACT_EMAIL}
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background/10 text-primary-soft">
+              <Mail aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span className="truncate font-display text-[0.95rem] font-semibold tracking-[-0.01em] text-background">
+              {CONTACT_EMAIL}
+            </span>
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-background/60 transition-all duration-200 group-hover:text-background motion-safe:group-hover:-translate-y-px motion-safe:group-hover:translate-x-px" />
           </a>
         </div>
 
@@ -115,19 +122,19 @@ export function ContactSection({
           {status === "success" ? (
             <div
               role="status"
-              className="rounded-[1.5rem] bg-card px-6 py-12 text-center text-card-foreground shadow-2xl shadow-background/5 sm:px-10"
+              className="rounded-2xl bg-card px-6 py-14 [--ring:var(--primary)] text-center text-card-foreground shadow-[0_40px_90px_-40px_oklch(0_0_0/0.7)] ring-1 ring-background/10 sm:px-10"
             >
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-mint text-foreground">
-                <CheckCircle2 className="h-7 w-7" />
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border/70 bg-mint text-foreground">
+                <CheckCircle2 aria-hidden="true" className="h-7 w-7" />
               </span>
-              <h3 className="mt-5 text-2xl font-semibold">{copy.successTitle}</h3>
-              <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+              <h3 className="mt-6 text-2xl font-semibold">{copy.successTitle}</h3>
+              <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
                 {copy.successBody}
               </p>
               <Button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="ink-btn mt-6 bg-card px-5 py-2.5 text-sm text-foreground"
+                className="ink-btn mt-7 h-11 bg-card px-5 text-sm text-foreground hover:bg-surface-cool"
               >
                 {copy.sendAnother}
               </Button>
@@ -136,7 +143,7 @@ export function ContactSection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="space-y-5 rounded-[1.5rem] bg-card p-5 text-card-foreground shadow-2xl shadow-background/5 sm:p-8"
+              className="space-y-5 rounded-2xl bg-card p-5 [--ring:var(--primary)] text-card-foreground shadow-[0_40px_90px_-40px_oklch(0_0_0/0.7)] ring-1 ring-background/10 sm:p-9"
             >
               {/* Honeypot field to block automated spam without captchas */}
               <div className="hidden" aria-hidden="true">
@@ -151,9 +158,9 @@ export function ContactSection({
                 />
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="mb-1.5 block text-sm font-bold">
+                  <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-foreground">
                     {copy.nameLabel} *
                   </label>
                   <input
@@ -170,14 +177,15 @@ export function ContactSection({
                     className="ink-input scroll-mt-28"
                   />
                   {fieldError("name") ? (
-                    <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-destructive">
+                    <p id="contact-name-error" role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-destructive">
+                      <AlertCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                       {fieldError("name")}
                     </p>
                   ) : null}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="mb-1.5 block text-sm font-bold">
+                  <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-foreground">
                     {copy.emailLabel} *
                   </label>
                   <input
@@ -194,16 +202,17 @@ export function ContactSection({
                     className="ink-input scroll-mt-28"
                   />
                   {fieldError("email") ? (
-                    <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-destructive">
+                    <p id="contact-email-error" role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-destructive">
+                      <AlertCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                       {fieldError("email")}
                     </p>
                   ) : null}
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-business" className="mb-1.5 block text-sm font-bold">
+                  <label htmlFor="contact-business" className="mb-2 block text-sm font-semibold text-foreground">
                     {copy.businessLabel}
                   </label>
                   <input
@@ -219,7 +228,7 @@ export function ContactSection({
                 </div>
 
                 <div>
-                  <label htmlFor="contact-service" className="mb-1.5 block text-sm font-bold">
+                  <label htmlFor="contact-service" className="mb-2 block text-sm font-semibold text-foreground">
                     {copy.serviceLabel}
                   </label>
                   <div className="relative">
@@ -242,7 +251,7 @@ export function ContactSection({
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="mb-1.5 block text-sm font-bold">
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-semibold text-foreground">
                   {copy.messageLabel} *
                 </label>
                 <textarea
@@ -259,7 +268,8 @@ export function ContactSection({
                   className="ink-input scroll-mt-28 resize-y"
                 />
                 {fieldError("message") ? (
-                  <p id="contact-message-error" role="alert" className="mt-1 text-xs font-medium text-destructive">
+                  <p id="contact-message-error" role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-destructive">
+                      <AlertCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                     {fieldError("message")}
                   </p>
                 ) : null}
@@ -268,20 +278,24 @@ export function ContactSection({
               {submitError ? (
                 <p
                   role="alert"
-                  className="rounded-md border-2 border-destructive bg-destructive/10 px-4 py-2.5 text-sm font-medium text-destructive"
+                  className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/[0.06] px-4 py-3 text-sm font-medium leading-relaxed text-destructive"
                 >
+                  <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                   {submitError}
                 </p>
               ) : null}
 
-              <Button
-                type="submit"
-                disabled={status === "submitting"}
-                className="ink-btn w-full bg-primary px-6 py-3 text-base text-primary-foreground disabled:opacity-60 sm:w-auto"
-              >
-                <Send className="h-4 w-4" />
-                {status === "submitting" ? copy.sending : copy.submit}
-              </Button>
+              <div className="flex flex-col gap-4 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-muted-foreground">* {lang === "sv" ? "Obligatoriskt fält" : "Required field"}</p>
+                <Button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="ink-btn h-12 w-full bg-primary px-6 text-[0.95rem] text-primary-foreground disabled:opacity-60 sm:w-auto"
+                >
+                  <Send aria-hidden="true" className="h-4 w-4" />
+                  {status === "submitting" ? copy.sending : copy.submit}
+                </Button>
+              </div>
             </form>
           )}
         </div>

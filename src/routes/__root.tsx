@@ -24,17 +24,19 @@ function useFallbackCopy() {
 function NotFoundComponent() {
   const copy = useFallbackCopy();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">{copy.notFound}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4">
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+      <div className="relative max-w-md text-center">
+        <p className="eyebrow text-primary">Indomet</p>
+        <h1 className="mt-4 font-display text-8xl font-semibold tabular-nums text-foreground">404</h1>
+        <h2 className="mt-5 text-xl font-semibold text-foreground">{copy.notFound}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {copy.notFoundBody}
         </p>
-        <div className="mt-6">
+        <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="ink-btn h-11 bg-primary px-5 text-sm text-primary-foreground"
           >
             {copy.home}
           </Link>
@@ -54,26 +56,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+      <div className="max-w-md rounded-2xl border border-border/70 bg-card px-8 py-10 text-center shadow-soft">
+        <p className="eyebrow text-primary">Indomet</p>
+        <h1 className="mt-4 text-2xl font-semibold text-foreground">
           {copy.error}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {copy.errorBody}
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <Button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="ink-btn h-10 bg-primary px-5 text-sm text-primary-foreground"
           >
             {copy.retry}
           </Button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex h-10 items-center justify-center rounded-[0.625rem] border border-border bg-card px-5 text-sm font-semibold text-foreground transition-colors hover:border-ink/25 hover:bg-surface-cool"
           >
             {copy.home}
           </a>

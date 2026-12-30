@@ -76,14 +76,25 @@
   --color-sun: var(--sun);
   --color-mint: var(--mint);
   --color-surface-warm: var(--surface-warm);
+  --color-surface-cool: var(--surface-cool);
+  --color-primary-soft: var(--primary-soft);
+  /* Restrained, layered elevation — hairline contact shadow + soft ambient falloff. */
+  --shadow-soft:
+    0 1px 2px 0 oklch(0.235 0.035 260 / 0.05), 0 10px 28px -18px oklch(0.235 0.035 260 / 0.16);
+  --shadow-lift:
+    0 1px 2px 0 oklch(0.235 0.035 260 / 0.06), 0 24px 48px -26px oklch(0.235 0.035 260 / 0.3);
+  --shadow-frame:
+    0 2px 4px -1px oklch(0.235 0.035 260 / 0.12), 0 40px 80px -36px oklch(0.235 0.035 260 / 0.45);
 }
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.985 0.003 250);
+  --background: oklch(0.985 0.004 85);
   --foreground: oklch(0.235 0.035 260);
   --ink: oklch(0.235 0.035 260);
-  --surface-warm: oklch(0.955 0.008 250);
+  --surface-warm: oklch(0.966 0.009 80);
+  --surface-cool: oklch(0.97 0.007 250);
+  --primary-soft: oklch(0.82 0.075 250);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.235 0.035 260);
   --popover: oklch(1 0 0);
@@ -100,8 +111,8 @@
   --mint: oklch(0.935 0.025 180);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.008 250);
-  --input: oklch(0.83 0.01 250);
+  --border: oklch(0.895 0.007 260);
+  --input: oklch(0.84 0.01 255);
   --ring: oklch(0.48 0.13 255);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -124,6 +135,8 @@
   --foreground: oklch(0.984 0.003 247.858);
   --ink: oklch(0.984 0.003 247.858);
   --surface-warm: oklch(0.18 0.035 264);
+  --surface-cool: oklch(0.2 0.035 264);
+  --primary-soft: oklch(0.82 0.075 250);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
@@ -171,15 +184,39 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
+  /* Display type: crisp negative tracking, tight but breathable leading. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  h2 {
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 18%, transparent);
   }
 }
 
@@ -188,56 +225,131 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
-  border-radius: 0.65rem;
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius: 0.625rem;
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 0 oklch(1 0 0 / 0.14),
+    0 1px 2px 0 oklch(0.235 0.035 260 / 0.12);
   transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background-color 160ms ease;
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 20px -14px color-mix(in oklab, var(--color-ink) 60%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.14),
+      0 12px 24px -14px oklch(0.235 0.035 260 / 0.55);
   }
   &:active {
     transform: translateY(0);
-    box-shadow: none;
+    box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.1);
   }
 }
 
 @utility ink-input {
   width: 100%;
-  background-color: var(--color-background);
-  border: 1px solid var(--color-input);
-  border-radius: 0.75rem;
-  padding: 0.8rem 0.95rem;
+  background-color: var(--surface-cool);
+  border: 1px solid var(--input);
+  border-radius: 0.625rem;
+  padding: 0.75rem 0.9rem;
   font-size: 0.95rem;
-  color: var(--color-foreground);
+  line-height: 1.5;
+  color: var(--foreground);
   transition:
-    box-shadow 140ms ease,
-    border-color 140ms ease;
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+  &::placeholder {
+    color: color-mix(in oklab, var(--muted-foreground) 78%, transparent);
+  }
+  &:hover {
+    border-color: color-mix(in oklab, var(--ink) 30%, transparent);
+  }
   &:focus {
     outline: none;
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 12%, transparent);
+    background-color: var(--card);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 14%, transparent);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--destructive);
+    background-color: color-mix(in oklab, var(--destructive) 4%, var(--card));
+  }
+  &[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--destructive) 14%, transparent);
   }
 }
 
+/* Small tracked uppercase eyebrow label used above section headings. */
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Understated architectural grid that fades out from the top of the hero. */
+@utility hero-grid {
+  background-image:
+    linear-gradient(to right, oklch(0.235 0.035 260 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.235 0.035 260 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 35%, transparent 80%);
+}
+
+/* Soft single-hue ambient highlight — no rainbow gradients. */
+@utility ambient-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary) 9%, transparent),
+    transparent
+  );
+}
+
+@utility ambient-glow-ink {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary-soft) 14%, transparent),
+    transparent
+  );
+}
+
+/* Dark sections re-point the focus ring to a light tone so it stays visible. */
+@utility on-ink {
+  --ring: var(--primary-soft);
+}
+
 @layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  p,
-  a,
-  button,
-  span {
-    letter-spacing: 0;
+  :where(a, button, select, summary, [role="button"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
-  a:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 4px;
+}
+
+@layer components {
+  /* Zoom hint: always visible on touch, revealed on hover / keyboard focus with a fine pointer. */
+  .zoom-hint {
+    transition:
+      opacity 220ms ease,
+      transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .zoom-trigger .zoom-hint {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .zoom-trigger:hover .zoom-hint,
+    .zoom-trigger:focus-visible .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
@@ -248,6 +360,13 @@
   *,
   *::before,
   *::after {
-    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ink-btn:hover,
+  .zoom-trigger .zoom-hint {
+    transform: none !important;
   }
 }
